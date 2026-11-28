@@ -4,11 +4,11 @@
 
 ## 大疆天空之城・2,749 件版
 
-[開啟模型預覽與 46 步圖解](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/) · [組裝手冊](downloads/dji-sky-city/manual.html) · [採購 BOM](downloads/dji-sky-city/BOM.csv) · [可編輯 LDraw](downloads/dji-sky-city/DJI-Sky-City.ldr)
+[四向、俯視與空橋驗收](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/) · [可旋轉的 3D 模型](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/orbit.html) · [48 步組裝手冊](downloads/dji-sky-city/manual.html) · [BOM](downloads/dji-sky-city/BOM.csv) · [LDraw](downloads/dji-sky-city/DJI-Sky-City.ldr)
 
-![大疆天空之城模型：兩座通高直肋塔芯、錯位藍玻璃懸挑及一座空橋](downloads/dji-sky-city/axon.webp)
+![大疆天空之城模型：錯位懸吊樓翼、雙塔和有雙索的空橋](downloads/dji-sky-city/axon.webp)
 
-依 SPBrix 商品的六張照片重建外觀：左高右低的直肋雙塔、八組藍玻璃懸挑、兩座綠化基座與空橋。CAD 與 BOM 一致為 2,749 件。這是獨立相容積木設計，非原盒的內部設計。數位組裝檢查通過，未做實體承重。
+以建築師平面圖、立面圖及剖面圖比對，每塔三翼、六個錯層懸吊量體。南翼展寬，向外的翼折至塔芯北側，24 樓空橋在雙塔內側凹口落點。CAD 與 BOM 均為 2,749 件。已做數位裝配、四方位與空橋驗收；未做實體承重。
 
 ## 臺中國家歌劇院・6,000 件典藏版
 

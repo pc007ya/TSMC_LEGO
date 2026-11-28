@@ -1,19 +1,24 @@
-# 大疆天空之城｜2,749 件積木版
+# 大疆天空之城｜建築圖校正版
+**獨立積木建築研究。2,749 件；48 個施工步驟；約 1:800。**
 
-這個獨立模型以 [Letbricks 的 SPBrix MOC-244414 六張商品圖](https://www.letbricks.com/product/moc-244414-1-800-scale-dji-sky-city-building-blocks-set-2749pcs-by-spbrix/) 為主要外形基準。它不是原商品的設計檔或同一份材料清單，也沒有使用付費說明書。作品與商品都是 2,749 件；本版的件數來自實際 CAD 裝配及逐項 BOM 加總。
+此版先依 [Foster + Partners 平面與立面圖](orientation.md) 判讀被正面遮擋的樓體，再用 [Arup](https://www.arup.com/en-us/projects/dji-headquarters/)、[CTBUH 工程論文](https://global.ctbuh.org/resources/papers/4590-Brooker_DJISkyCity.pdf) 和 [DJI](https://www.dji.com/newsroom/news/dji-opens-new-headquarters-for-creative-community-in-the-sky) 核對。沒有使用 [SPBrix 商品](https://www.letbricks.com/product/moc-244414-1-800-scale-dji-sky-city-building-blocks-set-2749pcs-by-spbrix/) 的付費搭建指引或原版零件表。相同片數不是相同設計。
 
-## 比對後做的修正
+## 如何看出前後左右的差別
 
-- 左高右低雙塔，兩根獨立通高塔芯以直肋積木做出實體凹凸。商品正面沒有大白 V 圖案，因此不再用階梯白 V 取代玻璃細節。
-- 八組藍玻璃懸挑，內外側錯位排列。主立面改用深淺兩種透明藍，頂層改為框格玻璃量體，白色樓板帶和屋面收邊分開。
-- 底座改為兩個抬高的白邊綠化平台，中央留直通步道，底框加黑邊和行穿線。雙塔屋頂做出小型天線。
-- 空橋以 4282 的一體式 2 × 16 板跨接兩邊；表面以分階薄板呈現淺拱輪廓，沒有在跨中對接短板。
-- 含基座約 240 × 176 × 278 mm（不含凸粒）。商品的 [LesDIY 成品頁](https://www.lesdiy.com/products/moc-244414-1-800-scale-dji-sky-city-building-blocks) 列 240 × 170 × 275 mm；規格受 8 mm 積木格距影響。玻璃深度和橋的拱弧並非逐零件複製。
+- 正南俯看會先看到寬面南翼。朝北看，塔芯較露出，外側翼仍越過核心北線兩格。兩塔各三翼，每翼高低兩個量體，合計 **12 個**；不是只在同一排貼八個玻璃盒，也不是一塔裝四個對稱十字翼。
+- 細看每座核心的內側翼與朝外並轉北的翼，北側沒有整面留白。各翼的起訖樓層不同，因此不是在每一個高度，四側都同時有房間。[兩個高度的模型切片](model-plan.svg) 可區分平面位置與被遮擋的量體。
+- 東塔較高，頂部含基座 288 mm；完整展示底座 256 × 176 mm。比例受凸粒格距及板高限制，不是建築測量模型。玻璃桁架用選定立面的淺灰短板近似，沒有一律套用大白 V。
+- 第 26 步放置整片 2×16（4282）橋板；兩端各有兩個實際凸粒承托，不是在跨中對接。橋中央比端點多一層薄板呈淺拱；兩側的纜索是兩件可採購的白色編織繩（BrickLink **x127c10pb01**、LEGO **4125326**）。線兩端扣進模型柱頭，真正下垂；橋面與兩座塔芯之間各留入內凹口。
 
-## 驗收與檔案
+## 數位驗收與侷限
 
-- 2,749 件、21 種零件設計、41 組設計與顏色，對應 LEGO Element ID。購買前仍需查庫存；料號驗證不是備料供應驗證。
-- 46 步數位檢查：一個連通組件，零本體格碰撞、零無支撐、零垂直裝入遮擋。空橋底板有 24 個扣點，兩端都進入塔芯。未進行實體扣合、跌落、提拉或承重試驗。
-- 以 [組裝圖解](manual.html) 開始；第 25 步放整片空橋，第 26 步補橋面。圖解能切換逐步立體示意與俯視座標。
-- [LDraw](DJI-Sky-City.ldr) 可編輯；[GLB](DJI-Sky-City.glb) 是可旋轉查看的實際零件幾何，單位公尺；[BOM](BOM.csv)、[BrickLink 採購清單](BrickLink-Wanted-List.xml)、[驗收資料](inspection.json) 隨附。
-- 零件幾何依 [LDraw 零件庫](https://library.ldraw.org/)；[幾何署名與來源](LDraw-attribution/SOURCE-PARTS.md)。商品圖與照片皆僅供內部比對，不收進模型庫。
+- 原生 LDraw 主裝配的 2,749 件實物、GLB 的 2,749 個幾何實例、BOM 與 BrickLink 採購表數量一致；22 種零件設計，41 組零件／顏色都核對到實物 Element ID。柔線的編織節點只是同一條繩的內部幾何，不重複計件。
+- 依 48 個步驟檢查格位撞件、上方遮擋與扣點連通；對兩條柔線另算連續線段與附近磚體／凸粒的間隙。模型為一個連通組件。橋上另驗 18 × 2 格、連續 5 板高的淨空，通過兩端門楣下方。
+- **未作實體試搭或承重試驗。** 長懸挑和橋板需實際驗證扣合力，勿靠提拉橋體搬動模型。料號核對不代表當下有貨。
+- 材料透光在不同檢視器會不同；透視展示渲染、正投影驗收圖、可旋轉 GLB 都出自同一份組裝座標。[模型自檢](inspection.json) 與[來源／對照](orientation.md) 可另查。
+
+## 使用檔案
+
+[線上旋轉](orbit.html) · [施工步驟](manual.html) · [原生 LDraw](DJI-Sky-City.ldr) · [GLB](DJI-Sky-City.glb) · [參數化生成及檢查程式](design-source.zip) · [CSV](BOM.csv) · [採購 XML](BrickLink-Wanted-List.xml)
+
+原生檔以 MPD 語法內嵌白繩姿態，一個 LDR 就能載入。零件資料依 [LDraw 社群授權與署名](LDraw-attribution/SOURCE-PARTS.md)。建築照片與建築師原圖都是外部參考連結，未重新散布。

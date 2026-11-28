@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大疆天空之城｜3D 驗收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:#102d3c;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:22px}.eyebrow{color:#286780;letter-spacing:.17em;font-size:.72rem;font-weight:800}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}h1{margin:4px 0;font-size:clamp(1.6rem,4vw,3rem);line-height:1.12}
+a{color:#235f7a;text-underline-offset:.2em}.scene{position:relative;height:clamp(420px,72dvh,880px);isolation:isolate;border-radius:16px;background:radial-gradient(ellipse at 46% 35%,#f7fbfd,#cfd8df 92%);border:1px solid #b0c3cc;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.board{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}button{font:inherit;font-size:.93rem;min-width:43px;min-height:42px;border:1px solid #9db6c1;background:#f7fafb;color:#234c62;border-radius:7px;padding:6px 10px;cursor:pointer}button[aria-pressed="true"]{background:#215773;color:white;border-color:#215773}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c26d11;outline-offset:2px}
+#state{position:absolute;bottom:10px;left:12px;margin:0;padding:5px 9px;background:#f4fafceb;border-radius:5px;font-size:.78rem;pointer-events:none}.meta{margin:10px 0 0;color:#3f5969;font-size:.88rem}
+input{display:none}.fallback{position:absolute;top:20px;left:12px;background:white;padding:12px;border-radius:8px}.fallback label{cursor:pointer;color:#235f7a;text-decoration:underline}
+@media(max-width:500px){main{padding:12px}.scene{height:60dvh;min-height:380px}header{margin-bottom:10px}button{min-height:40px;padding-inline:8px}.board{gap:4px}}
+</style>
+<main><header><div><div class="eyebrow">FABFORM / MODEL INSPECTION</div><h1>大疆天空之城｜3D 驗收</h1></div><a href="./index.html">← 回模型與零件表</a></header>
+<div class="board" role="group" aria-label="模型視角與縮放">
+<button type="button" data-view="iso" aria-pressed="true">立體</button><button type="button" data-view="south" aria-pressed="false">南</button><button type="button" data-view="north" aria-pressed="false">北</button><button type="button" data-view="east" aria-pressed="false">東</button><button type="button" data-view="west" aria-pressed="false">西</button><button type="button" data-view="top" aria-pressed="false">俯視</button><button type="button" data-view="bridge" aria-pressed="false">空橋</button><button type="button" id="minus" aria-label="縮小">－</button><button type="button" id="plus" aria-label="放大">＋</button>
+</div>
+<div class="scene"><canvas tabindex="0" aria-label="拖動可環繞模型；方向鍵也可旋轉，加減鍵可縮放"></canvas><p id="state" aria-live="polite">載入 GLB 模型…</p><div class="fallback" hidden id="fallback"><a href="./DJI-Sky-City.glb" download>下載 GLB</a>，或 <label for="local">選擇本機 GLB</label><input id="local" type="file" accept=".glb"></div></div>
+<p class="meta">拖曳旋轉・滾輪／雙指縮放・可用方向鍵移動視角。<a href="./DJI-Sky-City.glb" download>下載實際模型</a></p></main>
+<script>
+'use strict';
+const q=s=>document.querySelector(s), canvas=q('canvas'),status=q('#state'),fallback=q('#fallback');
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:"high-performance"});
+const sub=(a,b)=>a.map((n,i)=>n-b[i]),add=(a,b)=>a.map((n,i)=>n+b[i]),scale=(a,s)=>a.map(n=>n*s);
+const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const norm=v=>scale(v,1/Math.hypot(...v)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const T=(a,b)=>{let o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[4*j+i]+=a[4*k+i]*b[4*j+k];return o};
+const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function model(n){if(n.matrix)return n.matrix;const [x,y,z,w]=n.rotation||[0,0,0,1],[a,b,c]=n.scale||[1,1,1],[p,q,r]=n.translation||[0,0,0];return [a*(1-2*(y*y+z*z)),a*2*(x*y+w*z),a*2*(x*z-w*y),0,b*2*(x*y-w*z),b*(1-2*(z*z+x*x)),b*2*(y*z+w*x),0,c*2*(x*z+w*y),c*2*(y*z-w*x),c*(1-2*(x*x+y*y)),0,p,q,r,1]}
+function tr(m,p){const [x,y,z]=p;return [m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]]}
+function view(e,c){let z=norm(sub(e,c)),x=norm(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+const ortho=(x,y,z)=>[1/x,0,0,0,0,1/y,0,0,0,0,-1/z,0,0,0,0,1];
+const sourceV=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;layout(location=1) in vec3 normal;
+layout(location=2) in mat4 model;
+uniform mat4 vp;
+out vec3 N,P;
+void main(){vec4 w=model*vec4(pos,1.);P=w.xyz;N=normalize(mat3(model)*normal);gl_Position=vp*w;}`;
+const sourceF=`#version 300 es
+precision highp float;
+in vec3 N,P;out vec4 color;
+uniform vec3 eye;uniform vec4 base;uniform float glass;
+void main(){vec3 n=normalize(N);vec3 v=normalize(eye-P);if(dot(v,n)<0.)n=-n;
+vec3 L=normalize(vec3(-.65,.92,.5));float lit=.46+.39*max(0.,dot(n,L))+.17*max(0.,dot(n,normalize(vec3(.55,.4,-.9))));
+float sp=pow(max(0.,dot(n,normalize(L+v))),22.);float fr=pow(1.-max(.0,dot(n,v)),4.);
+vec3 c=pow(max(vec3(.0),base.rgb*lit+vec3(.10,.12,.14)*sp+glass*vec3(.075,.13,.17)*fr),vec3(.4545));color=vec4(c,1.);}`;
+let scene,program,loc,yaw=.76,pitch=.34,zoom=1,focus='iso',frame=0;
+const presets={iso:[.76,.34,1],south:[0,.01,1],north:[Math.PI,.01,1],east:[Math.PI/2,.01,1],west:[-Math.PI/2,.01,1],top:[0,1.565,1],bridge:[2.99,.12,2.15]};
+function setup(){
+ const make=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+ program=gl.createProgram();gl.attachShader(program,make(gl.VERTEX_SHADER,sourceV));gl.attachShader(program,make(gl.FRAGMENT_SHADER,sourceF));gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ loc=Object.fromEntries(['eye','base','vp','glass'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ gl.enable(gl.DEPTH_TEST);
+}
+function build(ab){
+ const dv=new DataView(ab);if(dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2)throw Error('Invalid GLB');
+ const n=dv.getUint32(12,true),p=28+n,j=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,20,n)));
+ if(dv.getUint32(24+n,true)!==0x004e4942||!j.meshes?.length)throw Error('Invalid mesh chunk');
+ const buffers=new Map,groups=new Map,min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
+ const gather=(i,parent)=>{const node=j.nodes[i],m=T(parent,model(node));if(node.mesh!==undefined){const g=groups.get(node.mesh)||[];g.push(m);groups.set(node.mesh,g);
+ for(const pr of j.meshes[node.mesh].primitives){const a=j.accessors[pr.attributes.POSITION];if(!a.min||!a.max)continue;for(const x of [a.min[0],a.max[0]])for(const y of [a.min[1],a.max[1]])for(const z of [a.min[2],a.max[2]])tr(m,[x,y,z]).forEach((v,k)=>{min[k]=Math.min(v,min[k]);max[k]=Math.max(v,max[k])})}
+ }for(const k of node.children||[])gather(k,m)};
+ for(const idx of j.scenes[j.scene||0].nodes)gather(idx,I);
+ if(!Number.isFinite(min[0]))throw Error('No visible model');
+ function bind(index,target){
+  const a=j.accessors[index],b=j.bufferViews[a.bufferView];
+  if(!buffers.has(a.bufferView)){const buf=gl.createBuffer();gl.bindBuffer(target,buf);gl.bufferData(target,new Uint8Array(ab,p+(b.byteOffset||0),b.byteLength),gl.STATIC_DRAW);buffers.set(a.bufferView,buf)}
+  gl.bindBuffer(target,buffers.get(a.bufferView));return [a,b];
+ }
+ const draws=[];let count=0;
+ for(const [mi,matrices] of groups){count+=matrices.length;
+  const instance=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instance);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(matrices.flatMap(m=>Array.from(m))),gl.STATIC_DRAW);
+  for(const pr of j.meshes[mi].primitives){
+   if(pr.mode!==undefined&&pr.mode!==4)continue;
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   for(const [name,slot] of [['POSITION',0],['NORMAL',1]]){const [a,b]=bind(pr.attributes[name],gl.ARRAY_BUFFER);gl.enableVertexAttribArray(slot);gl.vertexAttribPointer(slot,3,a.componentType,!!a.normalized,b.byteStride||0,a.byteOffset||0)}
+   gl.bindBuffer(gl.ARRAY_BUFFER,instance);
+   for(let i=0;i<4;i++){gl.enableVertexAttribArray(2+i);gl.vertexAttribPointer(2+i,4,gl.FLOAT,false,64,16*i);gl.vertexAttribDivisor(2+i,1)}
+   const [index]=bind(pr.indices,gl.ELEMENT_ARRAY_BUFFER),mt=j.materials[pr.material];
+   draws.push({vao,index,base:mt.pbrMetallicRoughness?.baseColorFactor||[1,1,1,1],glass:Number(mt.alphaMode==='BLEND'),n:matrices.length});
+  }
+ }
+ return {draws,count,centre:scale(add(min,max),.5),size:sub(max,min),max};
+}
+function draw(){
+ frame=0;if(!scene)return;
+ const dpi=Math.min(window.devicePixelRatio||1,1.65),w=Math.round(canvas.clientWidth*dpi),h=Math.round(canvas.clientHeight*dpi);if(!w||!h)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const a=w/h,{size,max,centre}=scene,r=Math.max(...size),c=focus==='bridge'?[centre[0],max[1]*.53,centre[2]*.82]:centre;
+ const e=add(c,scale([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)],3*r));
+ const sy=r*.66/zoom*Math.max(1,.86/a),sx=sy*a;
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(program);gl.uniform3fv(loc.eye,e);gl.uniformMatrix4fv(loc.vp,false,T(ortho(sx,sy,7*r),view(e,c)));
+ for(const d of scene.draws){gl.bindVertexArray(d.vao);gl.uniform4fv(loc.base,d.base);gl.uniform1f(loc.glass,d.glass);gl.drawElementsInstanced(gl.TRIANGLES,d.index.count,d.index.componentType,d.index.byteOffset||0,d.n)}
+ gl.bindVertexArray(null);canvas.dataset.rendered='true';
+}
+const repaint=()=>{if(!frame)frame=requestAnimationFrame(draw)};
+function activate(name){focus=name;[yaw,pitch,zoom]=presets[name];for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===name));repaint()}
+function magnify(by){zoom=clamp(zoom*by,.5,5);repaint()}
+function angle(dx,dy){yaw-=dx;pitch=clamp(pitch+dy,-1.53,1.565);for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed','false');repaint()}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>activate(b.dataset.view);
+q('#minus').onclick=()=>magnify(.8);q('#plus').onclick=()=>magnify(1.25);
+canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(clamp(-e.deltaY*.001,-.4,.4)))},{passive:false});
+canvas.addEventListener('keydown',e=>{const k=e.key;if(k==='+'||k==='=')magnify(1.25);else if(k==='-')magnify(.8);else if(k.startsWith('Arrow'))angle(k==='ArrowLeft'?.16:k==='ArrowRight'?-.16:0,k==='ArrowUp'?.14:k==='ArrowDown'?-.14:0);else return;e.preventDefault()});
+const fingers=new Map();
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY])};
+canvas.onpointermove=e=>{if(!fingers.has(e.pointerId))return;const old=fingers.get(e.pointerId),now=[e.clientX,e.clientY],other=[...fingers.keys()].find(k=>k!==e.pointerId);
+ if(other!==undefined){const p=fingers.get(other),d0=Math.hypot(...sub(p,old)),d1=Math.hypot(...sub(p,now));if(d0>5)magnify(d1/d0)}
+ else angle((now[0]-old[0])*.009,(now[1]-old[1])*.009);
+ fingers.set(e.pointerId,now);
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
+new ResizeObserver(repaint).observe(canvas);
+function show(ab){scene=build(ab);status.textContent=scene.count.toLocaleString('zh-Hant-TW')+' 件實際零件幾何';fallback.hidden=true;activate('iso')}
+function fail(error){status.textContent=gl?'目前無法載入 GLB 模型。':'此瀏覽器未提供 WebGL 2。';fallback.hidden=false;console.warn(error)}
+(async()=>{try{if(!gl)throw Error('WebGL 2 unavailable');setup();const res=await fetch('./DJI-Sky-City.glb');if(!res.ok)throw Error('HTTP '+res.status);show(await res.arrayBuffer())}catch(e){fail(e)}})();
+q('#local').onchange=async e=>{if(!program||!e.target.files[0])return;try{show(await e.target.files[0].arrayBuffer())}catch(error){fail(error)}};
+</script></html>

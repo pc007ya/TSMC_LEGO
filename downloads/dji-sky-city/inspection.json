@@ -1,43 +1,43 @@
 {
   "result": {
-    "all_stud_connections": 6710,
+    "all_stud_connections": 5819,
     "largestUnsupportedStudReach": 4,
     "pieces": 2749,
-    "designIDs": 21,
+    "designIDs": 22,
     "skuRows": 41,
-    "steps": 46,
+    "steps": 48,
     "connectedComponents": 1,
     "bodyOverlap": 0,
     "unsupportedParts": 0,
     "blockedVerticalPlacements": 0,
     "foundation": [
-      30,
+      32,
       22
     ],
     "boundsMm": [
-      240,
+      256,
       176,
-      278.40000000000003
+      288.0
     ],
     "scale": 800,
-    "eastHeightAbovePlazaMm": 262.40000000000003,
-    "westHeightAbovePlazaMm": 243.20000000000002,
-    "bridgeFinishAbovePlazaMm": 128.0,
-    "bridgeAnchorGapMm": 80,
+    "eastHeightAbovePlazaMm": 272.0,
+    "westHeightAbovePlazaMm": 246.4,
+    "bridgeFinishAbovePlazaMm": 137.6,
+    "bridgeAnchorGapMm": 112,
     "bridgeDeckWidthMm": 16,
     "bridgeMinStudContactPerUncutPlate": 4,
     "modelCheck": "standard top stud-grid, solid part bodies, sequential placement; not a physical or clutch-strength test"
   },
   "catalog": {
+    "2431": {
+      "label": "Tile 1 x 4 with Groove",
+      "ldraw": "2431.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431"
+    },
     "2877": {
       "label": "Brick 1 x 2 with Grille",
       "ldraw": "2877.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2877"
-    },
-    "3001": {
-      "label": "Brick 2 x 4",
-      "ldraw": "3001.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3001"
     },
     "3004": {
       "label": "Brick 1 x 2",
@@ -49,15 +49,15 @@
       "ldraw": "3005.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3005"
     },
+    "3010": {
+      "label": "Brick 1 x 4",
+      "ldraw": "3010.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3010"
+    },
     "3020": {
       "label": "Plate 2 x 4",
       "ldraw": "3020.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3020"
-    },
-    "3022": {
-      "label": "Plate 2 x 2",
-      "ldraw": "3022.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3022"
     },
     "3023": {
       "label": "Plate 1 x 2",
@@ -68,16 +68,6 @@
       "label": "Plate 1 x 1",
       "ldraw": "3024.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3024"
-    },
-    "3031": {
-      "label": "Plate 4 x 4",
-      "ldraw": "3031.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3031"
-    },
-    "3033": {
-      "label": "Plate 6 x 10",
-      "ldraw": "3033.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3033"
     },
     "3034": {
       "label": "Plate 2 x 8",
@@ -99,10 +89,20 @@
       "ldraw": "3069b.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069b"
     },
-    "3070b": {
-      "label": "Tile 1 x 1 with Groove",
-      "ldraw": "3070b.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070b"
+    "3460": {
+      "label": "Plate 1 x 8",
+      "ldraw": "3460.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3460"
+    },
+    "3622": {
+      "label": "Brick 1 x 3",
+      "ldraw": "3622.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3622"
+    },
+    "3623": {
+      "label": "Plate 1 x 3",
+      "ldraw": "3623.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3623"
     },
     "3666": {
       "label": "Plate 1 x 6",
@@ -124,53 +124,295 @@
       "ldraw": "4282.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4282"
     },
-    "4477": {
-      "label": "Plate 1 x 10",
-      "ldraw": "4477.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4477"
+    "60479": {
+      "label": "Plate 1 x 12",
+      "ldraw": "60479.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60479"
     },
     "6141": {
       "label": "Plate 1 x 1 Round",
       "ldraw": "6141.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=6141"
+    },
+    "76384": {
+      "label": "String Braided 11L with End Studs",
+      "ldraw": "76384.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=x127c10pb01"
     }
   },
   "independentAudit": {
     "catalogColourRowsVerified": 41,
-    "uniqueDesignCount": 21,
+    "uniqueDesignCount": 22,
     "exportsCrossChecked": [
       "LDraw positions, rotations and counts",
       "BrickLink wanted list inventory",
       "BOM color + LEGO Element IDs"
     ],
     "connectivityRecomputed": true,
-    "voxelCount": 11194,
-    "bridgeTotalStudEngagement": 24,
+    "voxelCount": 10076,
+    "bridgeTotalStudEngagement": 4,
     "anchorPieceIdsEastWestByStud": [
       [
-        1624,
-        1625
+        1785,
+        1786
       ],
       [
-        1643,
-        1644
+        1760,
+        1762
       ]
     ],
     "externalReview": [
-      "Taller left core and staggered eight blue wings",
-      "Narrow vertical exposed core profiles; removed giant white V from the shop-inspired front",
-      "Two raised landscaped platforms and an open center promenade",
-      "2,749 distinct assembled pieces, not a relabeled count"
+      "Foster plan and elevation comparison separately recorded in orientation.md",
+      "12 offset cantilevered masses in six paired wings, not four independent wings per tower",
+      "Both bridge ends enter the north half of the core",
+      "2,749 actual purchasable parts including 2 individually posed suspension cords"
     ],
+    "suspensionCables": {
+      "part": "LDraw 76384; BrickLink x127c10pb01; Rebrickable 14226c11; LEGO Element 4125326",
+      "quantity": 2,
+      "endStudEngagements": 4,
+      "centresApartStuds": 9,
+      "ropeLowestSurfacePlate": 49.9868,
+      "nativeSubmodelPartsPerCable": {
+        "71149k01.dat": 2,
+        "71149k02.dat": 31
+      },
+      "physicalPurchasingUnitsPerCable": 1,
+      "flexibleLengthLDU": 186,
+      "factorySectionAxialScaleDeviationMaxPct": 0.0076,
+      "continuousSegmentEnvelopeBodyAndStudCollisionCheck": "passed"
+    },
     "GLBMeshInstances": 2749,
     "GLBMetresPerStud": 0.008,
-    "officialLDrawGeometryChecked": 21,
+    "architecture": {
+      "viewAxes": {
+        "xPositive": "east",
+        "zPositive": "south"
+      },
+      "wingGroups": [
+        {
+          "tower": "east",
+          "wing": "inner",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            19,
+            23,
+            8,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            21,
+            44
+          ],
+          "distinctShellPieces": 106
+        },
+        {
+          "tower": "east",
+          "wing": "inner",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            19,
+            23,
+            8,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            58,
+            84
+          ],
+          "distinctShellPieces": 88
+        },
+        {
+          "tower": "east",
+          "wing": "outer",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            27,
+            30,
+            6,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            17,
+            42
+          ],
+          "distinctShellPieces": 132
+        },
+        {
+          "tower": "east",
+          "wing": "outer",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            27,
+            30,
+            6,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            49,
+            78
+          ],
+          "distinctShellPieces": 118
+        },
+        {
+          "tower": "east",
+          "wing": "south",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            23,
+            28,
+            13,
+            16
+          ],
+          "shellYPlatesHalfOpen": [
+            13,
+            38
+          ],
+          "distinctShellPieces": 128
+        },
+        {
+          "tower": "east",
+          "wing": "south",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            23,
+            28,
+            13,
+            16
+          ],
+          "shellYPlatesHalfOpen": [
+            44,
+            72
+          ],
+          "distinctShellPieces": 130
+        },
+        {
+          "tower": "west",
+          "wing": "inner",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            9,
+            13,
+            8,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            22,
+            43
+          ],
+          "distinctShellPieces": 108
+        },
+        {
+          "tower": "west",
+          "wing": "inner",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            9,
+            13,
+            8,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            56,
+            77
+          ],
+          "distinctShellPieces": 81
+        },
+        {
+          "tower": "west",
+          "wing": "outer",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            2,
+            5,
+            6,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            18,
+            39
+          ],
+          "distinctShellPieces": 136
+        },
+        {
+          "tower": "west",
+          "wing": "outer",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            2,
+            5,
+            6,
+            11
+          ],
+          "shellYPlatesHalfOpen": [
+            46,
+            72
+          ],
+          "distinctShellPieces": 128
+        },
+        {
+          "tower": "west",
+          "wing": "south",
+          "tier": "lower",
+          "shellXZHalfOpen": [
+            4,
+            9,
+            13,
+            16
+          ],
+          "shellYPlatesHalfOpen": [
+            12,
+            37
+          ],
+          "distinctShellPieces": 128
+        },
+        {
+          "tower": "west",
+          "wing": "south",
+          "tier": "upper",
+          "shellXZHalfOpen": [
+            4,
+            9,
+            13,
+            16
+          ],
+          "shellYPlatesHalfOpen": [
+            42,
+            65
+          ],
+          "distinctShellPieces": 108
+        }
+      ],
+      "perTower": {
+        "west": 6,
+        "east": 6
+      },
+      "coreCrossSectionStuds": [
+        4,
+        5
+      ],
+      "externalWingProjectsNorthOfCoreStuds": 2,
+      "bridgeBore": {
+        "clearWidthStuds": 2,
+        "clearCellsInspected": 180,
+        "contiguousRunStuds": 18,
+        "clearHeightPlateLayers": 5,
+        "lintelClearAtBothEnds": true,
+        "lens": "voxel clearance above stepped floor; miniature scale only"
+      },
+      "comparisonDocument": "orientation.md"
+    },
+    "officialLDrawGeometryChecked": 22,
     "actualFoliageEnvelopeInstancesChecked": 0,
     "visualCheckRenders": [
       "01-axon.png",
       "02-park-front.png",
       "03-bridge-close.png",
-      "04-roof-and-landscape.png"
+      "04-roof-and-landscape.png",
+      "05-north.png",
+      "06-east.png",
+      "07-west.png",
+      "08-glass-hero.png"
     ]
   }
 }
