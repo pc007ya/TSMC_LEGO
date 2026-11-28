@@ -1,0 +1,176 @@
+{
+  "result": {
+    "all_stud_connections": 6710,
+    "largestUnsupportedStudReach": 4,
+    "pieces": 2749,
+    "designIDs": 21,
+    "skuRows": 41,
+    "steps": 46,
+    "connectedComponents": 1,
+    "bodyOverlap": 0,
+    "unsupportedParts": 0,
+    "blockedVerticalPlacements": 0,
+    "foundation": [
+      30,
+      22
+    ],
+    "boundsMm": [
+      240,
+      176,
+      278.40000000000003
+    ],
+    "scale": 800,
+    "eastHeightAbovePlazaMm": 262.40000000000003,
+    "westHeightAbovePlazaMm": 243.20000000000002,
+    "bridgeFinishAbovePlazaMm": 128.0,
+    "bridgeAnchorGapMm": 80,
+    "bridgeDeckWidthMm": 16,
+    "bridgeMinStudContactPerUncutPlate": 4,
+    "modelCheck": "standard top stud-grid, solid part bodies, sequential placement; not a physical or clutch-strength test"
+  },
+  "catalog": {
+    "2877": {
+      "label": "Brick 1 x 2 with Grille",
+      "ldraw": "2877.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2877"
+    },
+    "3001": {
+      "label": "Brick 2 x 4",
+      "ldraw": "3001.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3001"
+    },
+    "3004": {
+      "label": "Brick 1 x 2",
+      "ldraw": "3004.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3004"
+    },
+    "3005": {
+      "label": "Brick 1 x 1",
+      "ldraw": "3005.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3005"
+    },
+    "3020": {
+      "label": "Plate 2 x 4",
+      "ldraw": "3020.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3020"
+    },
+    "3022": {
+      "label": "Plate 2 x 2",
+      "ldraw": "3022.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3022"
+    },
+    "3023": {
+      "label": "Plate 1 x 2",
+      "ldraw": "3023b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3023"
+    },
+    "3024": {
+      "label": "Plate 1 x 1",
+      "ldraw": "3024.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3024"
+    },
+    "3031": {
+      "label": "Plate 4 x 4",
+      "ldraw": "3031.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3031"
+    },
+    "3033": {
+      "label": "Plate 6 x 10",
+      "ldraw": "3033.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3033"
+    },
+    "3034": {
+      "label": "Plate 2 x 8",
+      "ldraw": "3034.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3034"
+    },
+    "3062b": {
+      "label": "Brick 1 x 1 Round with Hollow Stud",
+      "ldraw": "3062b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3062b"
+    },
+    "3065": {
+      "label": "Brick 1 x 2 without Centre Stud",
+      "ldraw": "3065.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3065"
+    },
+    "3069b": {
+      "label": "Tile 1 x 2 with Groove",
+      "ldraw": "3069b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069b"
+    },
+    "3070b": {
+      "label": "Tile 1 x 1 with Groove",
+      "ldraw": "3070b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070b"
+    },
+    "3666": {
+      "label": "Plate 1 x 6",
+      "ldraw": "3666.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3666"
+    },
+    "3710": {
+      "label": "Plate 1 x 4",
+      "ldraw": "3710.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3710"
+    },
+    "3795": {
+      "label": "Plate 2 x 6",
+      "ldraw": "3795.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3795"
+    },
+    "4282": {
+      "label": "Plate 2 x 16",
+      "ldraw": "4282.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4282"
+    },
+    "4477": {
+      "label": "Plate 1 x 10",
+      "ldraw": "4477.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4477"
+    },
+    "6141": {
+      "label": "Plate 1 x 1 Round",
+      "ldraw": "6141.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=6141"
+    }
+  },
+  "independentAudit": {
+    "catalogColourRowsVerified": 41,
+    "uniqueDesignCount": 21,
+    "exportsCrossChecked": [
+      "LDraw positions, rotations and counts",
+      "BrickLink wanted list inventory",
+      "BOM color + LEGO Element IDs"
+    ],
+    "connectivityRecomputed": true,
+    "voxelCount": 11194,
+    "bridgeTotalStudEngagement": 24,
+    "anchorPieceIdsEastWestByStud": [
+      [
+        1624,
+        1625
+      ],
+      [
+        1643,
+        1644
+      ]
+    ],
+    "externalReview": [
+      "Taller left core and staggered eight blue wings",
+      "Narrow vertical exposed core profiles; removed giant white V from the shop-inspired front",
+      "Two raised landscaped platforms and an open center promenade",
+      "2,749 distinct assembled pieces, not a relabeled count"
+    ],
+    "GLBMeshInstances": 2749,
+    "GLBMetresPerStud": 0.008,
+    "officialLDrawGeometryChecked": 21,
+    "actualFoliageEnvelopeInstancesChecked": 0,
+    "visualCheckRenders": [
+      "01-axon.png",
+      "02-park-front.png",
+      "03-bridge-close.png",
+      "04-roof-and-landscape.png"
+    ]
+  }
+}

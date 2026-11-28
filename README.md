@@ -2,6 +2,14 @@
 
 網站上方可切換十六款建築模型。每款都能旋轉查看、開盒分袋組裝，並各自保存進度。
 
+## 大疆天空之城・2,749 件版
+
+[開啟模型預覽與 46 步圖解](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/) · [組裝手冊](downloads/dji-sky-city/manual.html) · [採購 BOM](downloads/dji-sky-city/BOM.csv) · [可編輯 LDraw](downloads/dji-sky-city/DJI-Sky-City.ldr)
+
+![大疆天空之城模型：兩座通高直肋塔芯、錯位藍玻璃懸挑及一座空橋](downloads/dji-sky-city/axon.webp)
+
+依 SPBrix 商品的六張照片重建外觀：左高右低的直肋雙塔、八組藍玻璃懸挑、兩座綠化基座與空橋。CAD 與 BOM 一致為 2,749 件。這是獨立相容積木設計，非原盒的內部設計。數位組裝檢查通過，未做實體承重。
+
 ## 臺中國家歌劇院・6,000 件典藏版
 
 [開啟 3D 模型與分袋組裝](https://pc007ya.github.io/TSMC_LEGO/?set=ntt6000) · [雙劇場剖視](https://pc007ya.github.io/TSMC_LEGO/?set=ntt6000&view=auditorium) · [建築導覽 PDF](downloads/ntt6000/architecture.pdf)
