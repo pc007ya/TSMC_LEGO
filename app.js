@@ -22,7 +22,7 @@ const seriesNames={collection:'晶圓建築',taichung:'台中規劃','fab-collec
 const isCollector=m=>Boolean(m.standardId)||m.edition==='collector';
 const seriesOf=m=>m.series||'collection';
 const mem=new Map(),storeKey=id=>'fabform-build-v'+(model.revision||2)+'-'+id;
-const cacheRev=m=>m?.id==='dji-sky-city-v3'?'?r=20261129b':m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
+const cacheRev=m=>m?.id==='dji-sky-city-v3'?'?r=20261129c':m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
 const dji=m=>['dji-sky-city','dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
 const isDjiV2=m=>['dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
 const partID=p=>p.part.replace(/^DJI(?:[23])?-/,'');

@@ -70,9 +70,11 @@ See [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and [CC BY 4.0](ht
 - `ldraw/parts/3023.dat` — Orion Pobursky [OrionP] · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3023b.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3024.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
+- `ldraw/parts/3028.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3031.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
-- `ldraw/parts/3033.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
+- `ldraw/parts/3032.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3034.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
+- `ldraw/parts/3035.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3065.dat` — James Jessiman · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3069b.dat` — Santeri Piippo [arezey] · Licensed under CC BY 4.0 : see CAreadme.txt
 - `ldraw/parts/3070b.dat` — Chris Dee [cwdee] · Licensed under CC BY 4.0 : see CAreadme.txt
