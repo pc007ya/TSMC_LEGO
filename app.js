@@ -22,11 +22,11 @@ const seriesNames={collection:'晶圓建築',taichung:'台中規劃','fab-collec
 const isCollector=m=>Boolean(m.standardId)||m.edition==='collector';
 const seriesOf=m=>m.series||'collection';
 const mem=new Map(),storeKey=id=>'fabform-build-v'+(model.revision||2)+'-'+id;
-const cacheRev=m=>m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
+const cacheRev=m=>m?.id==='dji-sky-city-v3'?'?r=20261129b':m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
 const dji=m=>['dji-sky-city','dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
 const isDjiV2=m=>['dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
 const partID=p=>p.part.replace(/^DJI(?:[23])?-/,'');
-const preview=(m,view)=>dji(m)?'./downloads/'+m.id+'/'+(view==='south'?'front':view||'hero')+'.webp':'./assets/previews/'+m.id+(view?'-'+view:'')+'.webp'+cacheRev(m);
+const preview=(m,view)=>dji(m)?'./downloads/'+m.id+'/'+(view==='south'?'front':view||'hero')+'.webp'+cacheRev(m):'./assets/previews/'+m.id+(view?'-'+view:'')+'.webp'+cacheRev(m);
 function readState(){
   let value=mem.get(model.id);
   try{value=JSON.parse(localStorage.getItem(storeKey(model.id)))||value}catch{}
@@ -343,7 +343,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dialog').open&
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 async function main(){
   const get=async (f,query='')=>{const r=await fetch('./data/'+f+'.json'+query);if(!r.ok)throw Error(f);return r.json()};
-  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev,djiV3]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null),get('dji-sky-city-v3','?v=1').catch(()=>null)]);
+  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev,djiV3]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null),get('dji-sky-city-v3','?v=2').catch(()=>null)]);
   [catalog,models,tray,references]=[baseCatalog,baseModels,baseTray,baseRefs];
   if(r2?.model?.id==='giant6000-r2'&&r2.reference){
     const i=models.findIndex(m=>m.id==='giant6000');

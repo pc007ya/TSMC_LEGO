@@ -14,21 +14,6 @@
     ],
     "triQuads": 332
   },
-  "11477": {
-    "boundsStudUnits": [
-      [
-        -0.5,
-        -1.0,
-        -0.0
-      ],
-      [
-        0.5,
-        1.0,
-        0.8
-      ]
-    ],
-    "triQuads": 93
-  },
   "2412b": {
     "boundsStudUnits": [
       [
@@ -73,6 +58,21 @@
       ]
     ],
     "triQuads": 661
+  },
+  "2877": {
+    "boundsStudUnits": [
+      [
+        -1.0,
+        -0.5,
+        -1.2
+      ],
+      [
+        1.0,
+        0.5,
+        0.2
+      ]
+    ],
+    "triQuads": 172
   },
   "3001": {
     "boundsStudUnits": [
@@ -463,6 +463,21 @@
       ]
     ],
     "triQuads": 292
+  },
+  "50950": {
+    "boundsStudUnits": [
+      [
+        -0.5,
+        -1.5,
+        -1.2
+      ],
+      [
+        0.5,
+        1.5,
+        -0.0
+      ]
+    ],
+    "triQuads": 96
   },
   "60479": {
     "boundsStudUnits": [

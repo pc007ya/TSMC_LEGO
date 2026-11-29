@@ -1,18 +1,18 @@
 {
   "result": {
-    "all_stud_connections": 7481,
+    "all_stud_connections": 7735,
     "largestUnsupportedStudReach": 5,
     "towerSNOT": {
-      "tiles": 188,
-      "sideStudBricks": 121,
+      "tiles": 105,
+      "sideStudBricks": 67,
       "grilleCoursesLdu": 40,
       "tilesByFace": {
-        "north": 91,
+        "north": 8,
         "west": 42,
         "east": 47,
         "south": 8
       },
-      "clutchContacts": 188,
+      "clutchContacts": 105,
       "overlaps": 0,
       "blockedLateralPlacements": 0,
       "crownTipLduByTower": {
@@ -21,11 +21,11 @@
       },
       "crownBarSeatingLdu": 6,
       "insertionTest": "4 LDU insertion sweep; nominal body/stud boxes",
-      "omittedAnchorPairs": 38
+      "omittedAnchorPairs": 34
     },
     "pieces": 2749,
-    "designIDs": 35,
-    "skuRows": 85,
+    "designIDs": 36,
+    "skuRows": 81,
     "steps": 45,
     "connectedComponents": 1,
     "bodyOverlap": 0,
@@ -51,18 +51,212 @@
     "bridgeTowerSeatGapMm": 120,
     "bridgeDeckWidthMm": 8,
     "bridgeMinStudContactPerSeat": 2,
-    "modelCheck": "standard top stud-grid, solid part bodies, sequential placement; not a physical or clutch-strength test"
+    "modelCheck": "standard top stud-grid, solid part bodies, sequential placement; not a physical or clutch-strength test",
+    "podVolumeCount": 16,
+    "podVolumesByTower": {
+      "west": [
+        {
+          "direction": "outer",
+          "tier": "lower",
+          "worldZone": [
+            2,
+            5,
+            6,
+            11,
+            17,
+            39
+          ]
+        },
+        {
+          "direction": "outer",
+          "tier": "upper",
+          "worldZone": [
+            2,
+            5,
+            6,
+            11,
+            45,
+            72
+          ]
+        },
+        {
+          "direction": "inner",
+          "tier": "lower",
+          "worldZone": [
+            9,
+            14,
+            8,
+            11,
+            21,
+            43
+          ]
+        },
+        {
+          "direction": "inner",
+          "tier": "upper",
+          "worldZone": [
+            9,
+            14,
+            8,
+            11,
+            55,
+            77
+          ]
+        },
+        {
+          "direction": "south",
+          "tier": "lower",
+          "worldZone": [
+            4,
+            9,
+            13,
+            16,
+            11,
+            37
+          ]
+        },
+        {
+          "direction": "south",
+          "tier": "upper",
+          "worldZone": [
+            4,
+            9,
+            13,
+            16,
+            41,
+            65
+          ]
+        },
+        {
+          "direction": "north",
+          "tier": "lower",
+          "worldZone": [
+            5,
+            9,
+            4,
+            8,
+            14,
+            37
+          ]
+        },
+        {
+          "direction": "north",
+          "tier": "upper",
+          "worldZone": [
+            5,
+            9,
+            4,
+            8,
+            40,
+            68
+          ]
+        }
+      ],
+      "east": [
+        {
+          "direction": "outer",
+          "tier": "lower",
+          "worldZone": [
+            27,
+            30,
+            6,
+            11,
+            16,
+            42
+          ]
+        },
+        {
+          "direction": "outer",
+          "tier": "upper",
+          "worldZone": [
+            27,
+            30,
+            6,
+            11,
+            48,
+            76
+          ]
+        },
+        {
+          "direction": "inner",
+          "tier": "lower",
+          "worldZone": [
+            18,
+            23,
+            8,
+            11,
+            20,
+            44
+          ]
+        },
+        {
+          "direction": "inner",
+          "tier": "upper",
+          "worldZone": [
+            18,
+            23,
+            8,
+            11,
+            57,
+            81
+          ]
+        },
+        {
+          "direction": "south",
+          "tier": "lower",
+          "worldZone": [
+            23,
+            28,
+            13,
+            16,
+            12,
+            38
+          ]
+        },
+        {
+          "direction": "south",
+          "tier": "upper",
+          "worldZone": [
+            23,
+            28,
+            13,
+            16,
+            43,
+            72
+          ]
+        },
+        {
+          "direction": "north",
+          "tier": "lower",
+          "worldZone": [
+            23,
+            27,
+            4,
+            8,
+            15,
+            37
+          ]
+        },
+        {
+          "direction": "north",
+          "tier": "upper",
+          "worldZone": [
+            23,
+            27,
+            4,
+            8,
+            40,
+            72
+          ]
+        }
+      ]
+    }
   },
   "catalog": {
     "11211": {
       "label": "Brick 1 x 2 with Two Studs on One Side",
       "ldraw": "11211.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11211"
-    },
-    "11477": {
-      "label": "Slope Brick Curved 2 x 1",
-      "ldraw": "11477.dat",
-      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11477"
     },
     "2412b": {
       "label": "Tile 1 x 2 Grille with Groove",
@@ -78,6 +272,11 @@
       "label": "Plate 1 x 1 with 5 Petals",
       "ldraw": "24866.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=24866"
+    },
+    "2877": {
+      "label": "Brick 1 x 2 with Grille",
+      "ldraw": "2877.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2877"
     },
     "3001": {
       "label": "Brick 2 x 4",
@@ -209,6 +408,11 @@
       "ldraw": "4697b.dat",
       "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4697b"
     },
+    "50950": {
+      "label": "Slope Brick Curved 3 x 1",
+      "ldraw": "50950.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=50950"
+    },
     "60479": {
       "label": "Plate 1 x 12",
       "ldraw": "60479.dat",
@@ -231,45 +435,84 @@
     }
   },
   "independentAudit": {
-    "catalogColourRowsVerified": 85,
-    "uniqueDesignCount": 35,
+    "catalogColourRowsVerified": 81,
+    "uniqueDesignCount": 36,
     "exportsCrossChecked": [
       "LDraw positions, rotations and counts",
       "BrickLink wanted list inventory",
       "BOM color + LEGO Element IDs"
     ],
     "connectivityRecomputed": true,
-    "voxelCount": 10283,
+    "voxelCount": 11642,
     "bridge": {
-      "method": "native stepped-stock shoulders and smooth, one-stud clear span",
-      "pieces": 16,
-      "widthIncludingEndApronStuds": 2,
+      "method": "1-plate light gray elevated ribbon with no second central deck",
+      "pieces": 23,
+      "widthIncludingLedgeStuds": 2,
       "clearCenterWidthStuds": 1,
       "centerWidthMm": 8,
-      "centerThicknessMm": 6.4,
-      "distanceBetweenTowerBearingsMm": 120,
-      "centerStockPlateSpanStuds": 12,
-      "twoTowerBearingStudsEach": true,
+      "centerThicknessMm": 3.2,
+      "centerStockTileSpanStuds": 8,
+      "blueLedgeLengthStudsPerEnd": 3,
+      "shoulderLengthStudsPerEnd": 3,
+      "twoRealTowerBearingsPerSeat": true,
       "eachCurveHasTwoSteppedStudClutches": true,
       "testedInPhysicalBrick": false
     },
     "externalReview": [
       "Foster plan and elevation comparison separately recorded in orientation.md",
-      "12 offset cantilevered masses in six paired wings, not four independent wings per tower",
+      "owner-requested four-way visible volumes, eight per tower; independently reconstructed rather than original documented build",
       "Both bridge ends enter the north half of the core",
       "2,749 digitally assembled parts; reference inventory is incomplete and is not claimed as identical"
     ],
+    "physicalWings": {
+      "east": {
+        "north": [
+          "lower",
+          "upper"
+        ],
+        "south": [
+          "lower",
+          "upper"
+        ],
+        "inner": [
+          "lower",
+          "upper"
+        ],
+        "outer": [
+          "lower",
+          "upper"
+        ]
+      },
+      "west": {
+        "north": [
+          "lower",
+          "upper"
+        ],
+        "south": [
+          "lower",
+          "upper"
+        ],
+        "inner": [
+          "lower",
+          "upper"
+        ],
+        "outer": [
+          "lower",
+          "upper"
+        ]
+      }
+    },
     "lateralGrilles": {
-      "tiles": 188,
-      "sideStudBricks": 121,
+      "tiles": 105,
+      "sideStudBricks": 67,
       "grilleCoursesLdu": 40,
       "tilesByFace": {
-        "north": 91,
+        "north": 8,
         "west": 42,
         "east": 47,
         "south": 8
       },
-      "clutchContacts": 188,
+      "clutchContacts": 105,
       "overlaps": 0,
       "blockedLateralPlacements": 0,
       "crownTipLduByTower": {
@@ -281,8 +524,8 @@
     },
     "GLBMeshInstances": 2749,
     "GLBMetresPerStud": 0.008,
-    "officialLDrawGeometryChecked": 35,
-    "actualFoliageEnvelopeInstancesChecked": 215,
+    "officialLDrawGeometryChecked": 36,
+    "actualFoliageEnvelopeInstancesChecked": 240,
     "visualCheckRenders": [
       "01-axon.png",
       "02-park-front.png",
