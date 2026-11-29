@@ -12,12 +12,15 @@ const cameraAxes = dir => {
 
 export async function createViewer(host,catalog,place) {
   const geometries=await loadPartGeometries(THREE);
-  let djiLoad;
+  const modelGeometry=new Map();
   function prepare(m){
-    if(!m.geometry||geometries.has('DJI-76384'))return;
-    return djiLoad??=import('./dji-geometry.js?v=1').then(({loadDjiGeometries})=>loadDjiGeometries(THREE,m.geometry)).then(extra=>{
-      for(const [id,geo] of extra)geometries.set(id,geo);
-    }).catch(error=>{djiLoad=null;throw error});
+    if(!m.geometry)return;
+    if(!modelGeometry.has(m.id)){
+      modelGeometry.set(m.id,import('./dji-geometry.js?v=2').then(({loadDjiGeometries})=>loadDjiGeometries(THREE,m)).then(extra=>{
+        for(const [id,geo] of extra)geometries.set(id,geo);
+      }).catch(error=>{modelGeometry.delete(m.id);throw error}));
+    }
+    return modelGeometry.get(m.id);
   }
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -135,7 +138,7 @@ export async function createViewer(host,catalog,place) {
   }
   function assignPose(mesh,p){
     const v=positionOf(model,catalog.parts[p.part],p);
-    mesh.position.set(v.x,v.y+(p.heightShift||0),v.z);
+    if(p.anchor)mesh.position.fromArray(p.anchor);else mesh.position.set(v.x,v.y+(p.heightShift||0),v.z);
     if(p.q)mesh.quaternion.fromArray(p.q).normalize();else mesh.rotation.set(0,v.yaw,0);
   }
   function setModel(m){
@@ -181,17 +184,22 @@ export async function createViewer(host,catalog,place) {
       if(stickerReady&&next.decal)signMap.get(next).visible=true;
       const sp=catalog.parts[next.part],loc=positionOf(model,sp,next);
       hoverMesh=new THREE.Mesh(geometries.get(next.part),guideMat);assignPose(hoverMesh,next);guides.add(hoverMesh);
+      if(next.sideLabel){
+        const outline=new THREE.LineSegments(new THREE.EdgesGeometry(hoverMesh.geometry,25),markMat);
+        assignPose(outline,next);outline.userData.ownedGeometry=true;outline.renderOrder=5;guides.add(outline);
+      }else{
       const hw=sp.w/2,hd=sp.d/2,h=sp.h*.4+.04;
       const rect=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd],[-hw,-hd]].map(([x,z])=>new THREE.Vector3(x,h,z));
       const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rect),markMat);
       outline.position.set(loc.x,loc.y,loc.z);outline.rotation.y=loc.yaw;outline.userData.ownedGeometry=true;outline.renderOrder=5;guides.add(outline);
+      }
     }
     renderer.shadowMap.needsUpdate=true;scheduleDraw();
   }
   function animatePlace(p,done){
     if(!p||matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
     clearGuides();const run=token,mesh=new THREE.Mesh(geometries.get(p.part),mat.get(p.color));
-    assignPose(mesh,p);const base=mesh.position.y;mesh.castShadow=true;guides.add(mesh);
+    assignPose(mesh,p);const base=mesh.position.clone(), approach=new THREE.Vector3(...(p.install||[0,1,0]));mesh.castShadow=true;guides.add(mesh);
     if(p.decal){
       const installed=signMap.get(p),moving=installed.clone();
       installed.visible=false;guides.add(moving);mesh.attach(moving);
@@ -199,7 +207,7 @@ export async function createViewer(host,catalog,place) {
     const start=performance.now();
     function tick(now){
       if(run!==token)return;const f=Math.max(0,1-(now-start)/240);
-      mesh.position.y=base+f*f*3;renderer.shadowMap.needsUpdate=true;draw();
+      mesh.position.copy(base).addScaledVector(approach,f*f*3);renderer.shadowMap.needsUpdate=true;draw();
       if(f>0)flight=requestAnimationFrame(tick);else{flight=0;done()}
     }
     tick(start);
@@ -208,7 +216,7 @@ export async function createViewer(host,catalog,place) {
     if(!active)return;
     const v=positionOf(model,catalog.parts[active.part],active);
     const offset=camera.position.clone().sub(controls.target);
-    controls.target.set(v.x,v.y,v.z);camera.position.copy(controls.target).add(offset);camera.zoom=2.55;camera.updateProjectionMatrix();controls.update();draw();
+    if(active.anchor)controls.target.fromArray(active.anchor);else controls.target.set(v.x,v.y,v.z);camera.position.copy(controls.target).add(offset);camera.zoom=2.55;camera.updateProjectionMatrix();controls.update();draw();
   }
   function focusDecal(p){
     if(!p?.decal)return;

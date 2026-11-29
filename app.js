@@ -23,9 +23,10 @@ const isCollector=m=>Boolean(m.standardId)||m.edition==='collector';
 const seriesOf=m=>m.series||'collection';
 const mem=new Map(),storeKey=id=>'fabform-build-v'+(model.revision||2)+'-'+id;
 const cacheRev=m=>m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
-const dji=m=>m?.id==='dji-sky-city';
-const partID=p=>p.part.replace(/^DJI-/,'');
-const preview=(m,view)=>dji(m)?'./downloads/dji-sky-city/'+(view==='south'?'front':view||'hero')+'.webp':'./assets/previews/'+m.id+(view?'-'+view:'')+'.webp'+cacheRev(m);
+const dji=m=>['dji-sky-city','dji-sky-city-v2'].includes(m?.id);
+const isDjiV2=m=>m?.id==='dji-sky-city-v2';
+const partID=p=>p.part.replace(/^DJI(?:2)?-/,'');
+const preview=(m,view)=>dji(m)?'./downloads/'+m.id+'/'+(view==='south'?'front':view||'hero')+'.webp':'./assets/previews/'+m.id+(view?'-'+view:'')+'.webp'+cacheRev(m);
 function readState(){
   let value=mem.get(model.id);
   try{value=JSON.parse(localStorage.getItem(storeKey(model.id)))||value}catch{}
@@ -181,7 +182,7 @@ function guide(){
   const local=p.pivotAt?p.pivotAt.label+'定位圖':p.pivoted?'斜廊組件定位圖':'底座';
   const placeText=p.decal&&!state.stickerReady?'貼上 '+stickerNumber(p)+' 貼紙':'裝上這一件';
   const progress=(completedCount()/all.length*100).toFixed(1);
-  return '<div class="build-panel"><span class="model-code">'+model.code+' ／ 第 '+pad(idx+1)+' 袋</span><div class="progress-track" aria-label="完成 '+progress+'%"><b style="width:'+progress+'%"></b></div><span class="status-slug">步驟 '+(state.step+1)+' / '+steps.length+'</span><h2>'+step.name+'</h2><p class="hint">'+step.hint+'</p><ul class="step-list">'+countParts(step.pieces).map(p=>'<li title="'+catalog.colors[p.color].name+' '+catalog.parts[p.part].name+'">'+thumbnail(p)+partID(p)+' ×'+p.count+'</li>').join('')+'</ul><strong>'+swatch(p.color)+color.name+' '+part.name+'</strong><p class="coords">本步第 '+(state.piece+1)+' / '+step.pieces.length+' 件 · 料號 '+partID(p)+'<br>'+local+'由左第 '+(p.x+1)+' 格、'+(p.z<0?'第一排後方 '+(-p.z)+' 格':'由後第 '+(p.z+1)+' 格')+'，底高 '+p.y+' 層薄板。'+(part.directions?part.directions[p.r]+'。':part.w!==part.d?(p.r%2?'長邊前後向。':'長邊左右向。'):'')+'</p>'+instruction+'<div class="action-pair">'+(fallback?'':button('locate','定位','pin','minor'))+button('place',placeText,'plus','primary')+'</div><div class="action-pair step-actions">'+button('undo','上一步')+button('step','完成本步')+'</div>'+backShow()+'</div>';
+  return '<div class="build-panel"><span class="model-code">'+model.code+' ／ 第 '+pad(idx+1)+' 袋</span><div class="progress-track" aria-label="完成 '+progress+'%"><b style="width:'+progress+'%"></b></div><span class="status-slug">步驟 '+(state.step+1)+' / '+steps.length+'</span><h2>'+step.name+'</h2><p class="hint">'+step.hint+'</p><ul class="step-list">'+countParts(step.pieces).map(p=>'<li title="'+catalog.colors[p.color].name+' '+catalog.parts[p.part].name+'">'+thumbnail(p)+partID(p)+' ×'+p.count+'</li>').join('')+'</ul><strong>'+swatch(p.color)+color.name+' '+part.name+'</strong><p class="coords">本步第 '+(state.piece+1)+' / '+step.pieces.length+' 件 · 料號 '+partID(p)+'<br>'+(p.sideLabel?'從'+p.sideLabel+'側扣入。':local+'由左第 '+(p.x+1)+' 格、'+(p.z<0?'第一排後方 '+(-p.z)+' 格':'由後第 '+(p.z+1)+' 格')+'，底高 '+p.y+' 層薄板。'+(part.directions?part.directions[p.r]+'。':p.r===2?'水平旋轉 180°。':part.w!==part.d?(p.r%2?'長邊前後向。':'長邊左右向。'):''))+'</p>'+instruction+'<div class="action-pair">'+(fallback?'':button('locate','定位','pin','minor'))+button('place',placeText,'plus','primary')+'</div><div class="action-pair step-actions">'+button('undo','上一步')+button('step','完成本步')+'</div>'+backShow()+'</div>';
 }
 function flatView(items,next){
   const host=$('#viewport');host.replaceChildren();
@@ -284,7 +285,7 @@ function referenceDialog(){
 }
 function files(){
   if(dji(model)){
-    dialog('設計檔案','<p class="hint">校正版共 2,749 件。兩條白繩是實物零件，數位驗收不等於實體試搭。</p><div class="file-links">'+fileLink('DJI-Sky-City.ldr','三維模型與組裝順序','LDraw')+fileLink('DJI-Sky-City.glb','三維展示模型','GLB')+fileLink('manual.html','48 步離線圖解','HTML',true)+fileLink('BOM.csv','LEGO 料號採購表','CSV')+fileLink('BrickLink-Wanted-List.xml','BrickLink 採購清單','XML')+architectureFiles()+'</div>');
+    dialog('設計檔案','<p class="hint">'+(isDjiV2(model)?'2,749 件獨立重建。已知原版清單與本版選件分列；數位驗收不等於實體試搭。':'校正版共 2,749 件。兩條白繩是實物零件，數位驗收不等於實體試搭。')+'</p><div class="file-links">'+fileLink('DJI-Sky-City.ldr','三維模型與組裝順序','LDraw')+fileLink('DJI-Sky-City.glb','三維展示模型','GLB')+fileLink('manual.html',steps.length+' 步離線圖解','HTML',true)+fileLink('BOM.csv','LEGO 料號採購表','CSV')+fileLink('BrickLink-Wanted-List.xml','BrickLink 採購清單','XML')+(isDjiV2(model)?fileLink('Reference-Audit.csv','50 列原版可見量與重建差異','CSV'):'')+architectureFiles()+'</div>');
     return;
   }
   const prefix=seriesOf(model),plan=prefix!=='collection';
@@ -300,7 +301,7 @@ function stickerGuide(){
 }
 function manual(){
   if(dji(model)){
-    dialog('組裝手冊','<p class="hint">48 步圖解。可以從圖鑑逐件組裝，或另開圖解按步對照。</p><div class="file-links">'+fileLink('manual.html','開啟 48 步圖解','HTML',true)+'</div><h3>分袋目錄</h3>'+bags.map((b,i)=>'<p class="coords">第 '+pad(i+1)+' 袋　'+b.name+' · 步驟 '+(b.start+1)+'–'+(b.start+b.steps.length)+'</p>').join(''));
+    dialog('組裝手冊','<p class="hint">'+steps.length+' 步圖解。可以從圖鑑逐件組裝，或另開圖解按步對照。</p><div class="file-links">'+fileLink('manual.html','開啟 '+steps.length+' 步圖解','HTML',true)+'</div><h3>分袋目錄</h3>'+bags.map((b,i)=>'<p class="coords">第 '+pad(i+1)+' 袋　'+b.name+' · 步驟 '+(b.start+1)+'–'+(b.start+b.steps.length)+'</p>').join(''));
     return;
   }
   const hint=['green-museumbrary','taichung-city-hall'].includes(model.id)?'完整離線圖解可依袋號或步號跳頁；PDF 只列分袋與關鍵步驟，實際組裝請使用完整圖解。':model.id==='giant6000-r2'?'完整圖解共 820 步。可離線開啟並依袋號查找；PDF 為關鍵步驟摘錄。':isCollector(model)?'離線圖解可依袋號或步號跳頁。每一圖列出新增零件、座標及方向。整本列印請下載 A4 PDF。':'圖解手冊逐步標出新增零件與落點，可離線閱讀，亦可用瀏覽器列印成 A4。';
@@ -342,7 +343,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dialog').open&
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 async function main(){
   const get=async (f,query='')=>{const r=await fetch('./data/'+f+'.json'+query);if(!r.ok)throw Error(f);return r.json()};
-  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null)]);
+  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null)]);
   [catalog,models,tray,references]=[baseCatalog,baseModels,baseTray,baseRefs];
   if(r2?.model?.id==='giant6000-r2'&&r2.reference){
     const i=models.findIndex(m=>m.id==='giant6000');
@@ -357,14 +358,14 @@ async function main(){
     models.push(hall.model);
     references[hall.model.id]=hall.reference;
   }
-  if(dji(djiSet?.model)&&djiSet?.reference&&djiSet?.catalog){
-    Object.assign(catalog.parts,djiSet.catalog.parts);
-    Object.assign(catalog.colors,djiSet.catalog.colors);
-    models.push(djiSet.model);references[djiSet.model.id]=djiSet.reference;
+  for(const set of [djiRev,djiSet])if(dji(set?.model)&&set?.reference&&set?.catalog){
+    Object.assign(catalog.parts,set.catalog.parts);
+    Object.assign(catalog.colors,set.catalog.colors);
+    models.push(set.model);references[set.model.id]=set.reference;
   }
   choose(new URL(location.href).searchParams.get('set'));paintIcons();
   try{
-    const {createViewer}=await import('./viewer.js?v=dji-catalog-1');
+    const {createViewer}=await import('./viewer.js?v=dji-catalog-2');
     engine=await createViewer($('#viewport'),catalog,()=>advance(false));await activateViewer();
   }catch(error){
     console.warn('3D 預覽載入失敗',error);fallback=true;render();
