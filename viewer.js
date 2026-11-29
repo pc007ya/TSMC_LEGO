@@ -12,6 +12,13 @@ const cameraAxes = dir => {
 
 export async function createViewer(host,catalog,place) {
   const geometries=await loadPartGeometries(THREE);
+  let djiLoad;
+  function prepare(m){
+    if(!m.geometry||geometries.has('DJI-76384'))return;
+    return djiLoad??=import('./dji-geometry.js?v=1').then(({loadDjiGeometries})=>loadDjiGeometries(THREE,m.geometry)).then(extra=>{
+      for(const [id,geo] of extra)geometries.set(id,geo);
+    }).catch(error=>{djiLoad=null;throw error});
+  }
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true;
@@ -40,10 +47,10 @@ export async function createViewer(host,catalog,place) {
   ground.rotation.x=-Math.PI/2;ground.position.y=-.028;ground.receiveShadow=true;scene.add(ground);
   const mat=new Map();
   for(const [id,c] of Object.entries(catalog.colors)){
-    const glass=id==='T'||id==='S'||id==='C';
+    const glass=id==='T'||id==='S'||id==='C'||c.opacity!=null;
     const props={color:id==='T'?0x008198:c.hex,roughness:glass?.1:.39,metalness:0,envMapIntensity:glass?1.3:.65};
     mat.set(id,glass?new THREE.MeshPhysicalMaterial({...props,clearcoat:1,clearcoatRoughness:.09,
-      transparent:true,opacity:id==='C'?.32:(id==='T'?.81:.89),ior:1.56,specularIntensity:1}):new THREE.MeshStandardMaterial(props));
+      transparent:true,opacity:c.opacity??(id==='C'?.32:(id==='T'?.81:.89)),ior:1.56,specularIntensity:1}):new THREE.MeshStandardMaterial(props));
   }
   const r2Glass=mat.get('T').clone();r2Glass.color.setHex(0x70b5cf);r2Glass.opacity=.62;
   const loader=new THREE.TextureLoader();
@@ -128,7 +135,8 @@ export async function createViewer(host,catalog,place) {
   }
   function assignPose(mesh,p){
     const v=positionOf(model,catalog.parts[p.part],p);
-    mesh.position.set(v.x,v.y,v.z);mesh.rotation.y=v.yaw;
+    mesh.position.set(v.x,v.y+(p.heightShift||0),v.z);
+    if(p.q)mesh.quaternion.fromArray(p.q).normalize();else mesh.rotation.set(0,v.yaw,0);
   }
   function setModel(m){
     for(const mesh of buckets.values()){partsGroup.remove(mesh);mesh.dispose()}
@@ -139,7 +147,7 @@ export async function createViewer(host,catalog,place) {
     for(const [k,list] of byMaterial){
       const first=list[0],mesh=new THREE.InstancedMesh(geometries.get(first.part),m.id==='giant6000-r2'&&first.color==='T'?r2Glass:mat.get(first.color),list.length);
       mesh.userData.pieces=list;
-      list.forEach((p,i)=>{assignPose(dummy,p);dummy.scale.set(.995,.997,.995);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)});
+      list.forEach((p,i)=>{assignPose(dummy,p);dummy.scale.set(m.geometry?1:.995,m.geometry?1:.997,m.geometry?1:.995);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)});
       mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;partsGroup.add(mesh);buckets.set(k,mesh);
     }
     for(const p of all.filter(p=>p.decal)){
@@ -219,5 +227,5 @@ export async function createViewer(host,catalog,place) {
     ray.setFromCamera(mouse,camera);if(ray.intersectObject(hoverMesh).length)place();
   });
   controls.addEventListener('change',scheduleDraw);new ResizeObserver(resize).observe(host);
-  return {setModel,show,home,inspect,rotate,zoom,focusPiece,focusDecal,animatePlace,draw};
+  return {canvas:renderer.domElement,attach:()=>{if(renderer.domElement.parentNode!==host)host.prepend(renderer.domElement)},prepare,setModel,show,home,inspect,rotate,zoom,focusPiece,focusDecal,animatePlace,draw};
 }

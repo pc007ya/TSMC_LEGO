@@ -1,10 +1,10 @@
 # FABFORM · 建築積木圖鑑
 
-網站上方可切換十六款建築模型。每款都能旋轉查看、開盒分袋組裝，並各自保存進度。
+網站上方可切換二十款建築模型。每款都能旋轉查看、開盒分袋組裝，並各自保存進度。
 
 ## 大疆天空之城・2,749 件版
 
-[四向、俯視與空橋驗收](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/) · [可旋轉的 3D 模型](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/orbit.html) · [48 步組裝手冊](downloads/dji-sky-city/manual.html) · [BOM](downloads/dji-sky-city/BOM.csv) · [LDraw](downloads/dji-sky-city/DJI-Sky-City.ldr)
+[開啟圖鑑內 3D 模型與 6 袋組裝](https://pc007ya.github.io/TSMC_LEGO/?set=dji-sky-city) · [四向、俯視與空橋驗收](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/) · [可旋轉的 3D 模型](https://pc007ya.github.io/TSMC_LEGO/downloads/dji-sky-city/orbit.html) · [48 步組裝手冊](downloads/dji-sky-city/manual.html) · [BOM](downloads/dji-sky-city/BOM.csv) · [LDraw](downloads/dji-sky-city/DJI-Sky-City.ldr)
 
 ![大疆天空之城模型：錯位懸吊樓翼、雙塔和有雙索的空橋](downloads/dji-sky-city/axon.webp)
 
