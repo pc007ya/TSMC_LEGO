@@ -57,12 +57,25 @@ export async function createViewer(host,catalog,place) {
   }
   const r2Glass=mat.get('T').clone();r2Glass.color.setHex(0x70b5cf);r2Glass.opacity=.62;
   const loader=new THREE.TextureLoader();
-  const decals=new Map(await Promise.all(Object.keys(artRatios).map(async id=>{
-    const texture=await loader.loadAsync('./assets/decals/'+id+'.svg');
-    texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-    return [id,new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.055,
-      depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false})];
-  })));
+  // Decal artwork is optional model detail; a transient image fetch should
+  // never downgrade the entire site from WebGL to a flat poster.
+  const decals=new Map();
+  const decalIds=Object.keys(artRatios);
+  for(let i=0;i<decalIds.length;i+=4){
+    await Promise.all(decalIds.slice(i,i+4).map(async id=>{
+      let texture;
+      for(let attempt=0;attempt<2&&!texture;attempt++){
+        try{texture=await loader.loadAsync('./assets/decals/'+id+'.svg')}
+        catch(error){if(attempt===1)console.warn('個別貼紙圖未載入',id,error);}
+      }
+      if(texture){
+        texture.colorSpace=THREE.SRGBColorSpace;
+        texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+      }
+      decals.set(id,new THREE.MeshBasicMaterial({map:texture||null,transparent:true,opacity:texture?1:0,alphaTest:.055,
+        depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false}));
+    }));
+  }
   const plane=new THREE.PlaneGeometry(1,1);
   const guideMat=new THREE.MeshBasicMaterial({color:0xe68b38,transparent:true,opacity:.31,depthWrite:false});
   const markMat=new THREE.LineBasicMaterial({color:0xa63e0d,transparent:true,opacity:.96,depthTest:false});

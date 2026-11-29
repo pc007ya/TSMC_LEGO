@@ -1,0 +1,297 @@
+{
+  "result": {
+    "all_stud_connections": 7481,
+    "largestUnsupportedStudReach": 5,
+    "towerSNOT": {
+      "tiles": 188,
+      "sideStudBricks": 121,
+      "grilleCoursesLdu": 40,
+      "tilesByFace": {
+        "north": 91,
+        "west": 42,
+        "east": 47,
+        "south": 8
+      },
+      "clutchContacts": 188,
+      "overlaps": 0,
+      "blockedLateralPlacements": 0,
+      "crownTipLduByTower": {
+        "west": 647.657,
+        "east": 687.657
+      },
+      "crownBarSeatingLdu": 6,
+      "insertionTest": "4 LDU insertion sweep; nominal body/stud boxes",
+      "omittedAnchorPairs": 38
+    },
+    "pieces": 2749,
+    "designIDs": 35,
+    "skuRows": 85,
+    "steps": 45,
+    "connectedComponents": 1,
+    "bodyOverlap": 0,
+    "unsupportedParts": 0,
+    "blockedVerticalPlacements": 0,
+    "foundation": [
+      30,
+      21
+    ],
+    "planOrigin": [
+      1,
+      0
+    ],
+    "boundsMm": [
+      240,
+      168,
+      275.06
+    ],
+    "scale": 800,
+    "eastHeightAbovePlazaMm": 259.2,
+    "westHeightAbovePlazaMm": 243.20000000000002,
+    "bridgeFinishAbovePlazaMm": 140.8,
+    "bridgeTowerSeatGapMm": 120,
+    "bridgeDeckWidthMm": 8,
+    "bridgeMinStudContactPerSeat": 2,
+    "modelCheck": "standard top stud-grid, solid part bodies, sequential placement; not a physical or clutch-strength test"
+  },
+  "catalog": {
+    "11211": {
+      "label": "Brick 1 x 2 with Two Studs on One Side",
+      "ldraw": "11211.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11211"
+    },
+    "11477": {
+      "label": "Slope Brick Curved 2 x 1",
+      "ldraw": "11477.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11477"
+    },
+    "2412b": {
+      "label": "Tile 1 x 2 Grille with Groove",
+      "ldraw": "2412b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2412b"
+    },
+    "2431": {
+      "label": "Tile 1 x 4 with Groove",
+      "ldraw": "2431.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431"
+    },
+    "24866": {
+      "label": "Plate 1 x 1 with 5 Petals",
+      "ldraw": "24866.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=24866"
+    },
+    "3001": {
+      "label": "Brick 2 x 4",
+      "ldraw": "3001.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3001"
+    },
+    "3002": {
+      "label": "Brick 2 x 3",
+      "ldraw": "3002.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3002"
+    },
+    "3003": {
+      "label": "Brick 2 x 2",
+      "ldraw": "3003.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3003"
+    },
+    "3004": {
+      "label": "Brick 1 x 2",
+      "ldraw": "3004.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3004"
+    },
+    "3005": {
+      "label": "Brick 1 x 1",
+      "ldraw": "3005.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3005"
+    },
+    "3010": {
+      "label": "Brick 1 x 4",
+      "ldraw": "3010.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3010"
+    },
+    "3020": {
+      "label": "Plate 2 x 4",
+      "ldraw": "3020.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3020"
+    },
+    "3021": {
+      "label": "Plate 2 x 3",
+      "ldraw": "3021.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3021"
+    },
+    "3022": {
+      "label": "Plate 2 x 2",
+      "ldraw": "3022.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3022"
+    },
+    "3023": {
+      "label": "Plate 1 x 2",
+      "ldraw": "3023b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3023"
+    },
+    "3024": {
+      "label": "Plate 1 x 1",
+      "ldraw": "3024.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3024"
+    },
+    "3031": {
+      "label": "Plate 4 x 4",
+      "ldraw": "3031.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3031"
+    },
+    "3033": {
+      "label": "Plate 6 x 10",
+      "ldraw": "3033.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3033"
+    },
+    "3034": {
+      "label": "Plate 2 x 8",
+      "ldraw": "3034.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3034"
+    },
+    "3065": {
+      "label": "Brick 1 x 2 without Centre Stud",
+      "ldraw": "3065.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3065"
+    },
+    "3069b": {
+      "label": "Tile 1 x 2 with Groove",
+      "ldraw": "3069b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069b"
+    },
+    "3070b": {
+      "label": "Tile 1 x 1 with Groove",
+      "ldraw": "3070b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070b"
+    },
+    "3386": {
+      "label": "Plate 1 x 1 x 0.667 Half Round with Open Side Stud",
+      "ldraw": "3386.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3386"
+    },
+    "3460": {
+      "label": "Plate 1 x 8",
+      "ldraw": "3460.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3460"
+    },
+    "3622": {
+      "label": "Brick 1 x 3",
+      "ldraw": "3622.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3622"
+    },
+    "3623": {
+      "label": "Plate 1 x 3",
+      "ldraw": "3623.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3623"
+    },
+    "3666": {
+      "label": "Plate 1 x 6",
+      "ldraw": "3666.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3666"
+    },
+    "3710": {
+      "label": "Plate 1 x 4",
+      "ldraw": "3710.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3710"
+    },
+    "3795": {
+      "label": "Plate 2 x 6",
+      "ldraw": "3795.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3795"
+    },
+    "4162": {
+      "label": "Tile 1 x 8",
+      "ldraw": "4162.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4162"
+    },
+    "4697b": {
+      "label": "Technic Pneumatic T-Piece - Type 2",
+      "ldraw": "4697b.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4697b"
+    },
+    "60479": {
+      "label": "Plate 1 x 12",
+      "ldraw": "60479.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60479"
+    },
+    "85861": {
+      "label": "Plate 1 x 1 Round with Open Stud",
+      "ldraw": "85861.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=85861"
+    },
+    "87079": {
+      "label": "Tile 2 x 4",
+      "ldraw": "87079.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=87079"
+    },
+    "87087": {
+      "label": "Brick 1 x 1 with Stud on 1 Side",
+      "ldraw": "87087.dat",
+      "catalog": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=87087"
+    }
+  },
+  "independentAudit": {
+    "catalogColourRowsVerified": 85,
+    "uniqueDesignCount": 35,
+    "exportsCrossChecked": [
+      "LDraw positions, rotations and counts",
+      "BrickLink wanted list inventory",
+      "BOM color + LEGO Element IDs"
+    ],
+    "connectivityRecomputed": true,
+    "voxelCount": 10283,
+    "bridge": {
+      "method": "native stepped-stock shoulders and smooth, one-stud clear span",
+      "pieces": 16,
+      "widthIncludingEndApronStuds": 2,
+      "clearCenterWidthStuds": 1,
+      "centerWidthMm": 8,
+      "centerThicknessMm": 6.4,
+      "distanceBetweenTowerBearingsMm": 120,
+      "centerStockPlateSpanStuds": 12,
+      "twoTowerBearingStudsEach": true,
+      "eachCurveHasTwoSteppedStudClutches": true,
+      "testedInPhysicalBrick": false
+    },
+    "externalReview": [
+      "Foster plan and elevation comparison separately recorded in orientation.md",
+      "12 offset cantilevered masses in six paired wings, not four independent wings per tower",
+      "Both bridge ends enter the north half of the core",
+      "2,749 digitally assembled parts; reference inventory is incomplete and is not claimed as identical"
+    ],
+    "lateralGrilles": {
+      "tiles": 188,
+      "sideStudBricks": 121,
+      "grilleCoursesLdu": 40,
+      "tilesByFace": {
+        "north": 91,
+        "west": 42,
+        "east": 47,
+        "south": 8
+      },
+      "clutchContacts": 188,
+      "overlaps": 0,
+      "blockedLateralPlacements": 0,
+      "crownTipLduByTower": {
+        "west": 647.657,
+        "east": 687.657
+      },
+      "crownBarSeatingLdu": 6,
+      "insertionTest": "4 LDU insertion sweep; nominal body/stud boxes"
+    },
+    "GLBMeshInstances": 2749,
+    "GLBMetresPerStud": 0.008,
+    "officialLDrawGeometryChecked": 35,
+    "actualFoliageEnvelopeInstancesChecked": 215,
+    "visualCheckRenders": [
+      "01-axon.png",
+      "02-park-front.png",
+      "03-bridge-close.png",
+      "04-roof-and-landscape.png",
+      "05-north.png",
+      "06-east.png",
+      "07-west.png",
+      "08-podium-close.png"
+    ]
+  }
+}

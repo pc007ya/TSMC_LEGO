@@ -23,9 +23,9 @@ const isCollector=m=>Boolean(m.standardId)||m.edition==='collector';
 const seriesOf=m=>m.series||'collection';
 const mem=new Map(),storeKey=id=>'fabform-build-v'+(model.revision||2)+'-'+id;
 const cacheRev=m=>m?.id==='green-museumbrary'&&m.revision>1?'?v='+m.revision:'';
-const dji=m=>['dji-sky-city','dji-sky-city-v2'].includes(m?.id);
-const isDjiV2=m=>m?.id==='dji-sky-city-v2';
-const partID=p=>p.part.replace(/^DJI(?:2)?-/,'');
+const dji=m=>['dji-sky-city','dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
+const isDjiV2=m=>['dji-sky-city-v2','dji-sky-city-v3'].includes(m?.id);
+const partID=p=>p.part.replace(/^DJI(?:[23])?-/,'');
 const preview=(m,view)=>dji(m)?'./downloads/'+m.id+'/'+(view==='south'?'front':view||'hero')+'.webp':'./assets/previews/'+m.id+(view?'-'+view:'')+'.webp'+cacheRev(m);
 function readState(){
   let value=mem.get(model.id);
@@ -182,7 +182,7 @@ function guide(){
   const local=p.pivotAt?p.pivotAt.label+'定位圖':p.pivoted?'斜廊組件定位圖':'底座';
   const placeText=p.decal&&!state.stickerReady?'貼上 '+stickerNumber(p)+' 貼紙':'裝上這一件';
   const progress=(completedCount()/all.length*100).toFixed(1);
-  return '<div class="build-panel"><span class="model-code">'+model.code+' ／ 第 '+pad(idx+1)+' 袋</span><div class="progress-track" aria-label="完成 '+progress+'%"><b style="width:'+progress+'%"></b></div><span class="status-slug">步驟 '+(state.step+1)+' / '+steps.length+'</span><h2>'+step.name+'</h2><p class="hint">'+step.hint+'</p><ul class="step-list">'+countParts(step.pieces).map(p=>'<li title="'+catalog.colors[p.color].name+' '+catalog.parts[p.part].name+'">'+thumbnail(p)+partID(p)+' ×'+p.count+'</li>').join('')+'</ul><strong>'+swatch(p.color)+color.name+' '+part.name+'</strong><p class="coords">本步第 '+(state.piece+1)+' / '+step.pieces.length+' 件 · 料號 '+partID(p)+'<br>'+(p.sideLabel?'從'+p.sideLabel+'側扣入。':local+'由左第 '+(p.x+1)+' 格、'+(p.z<0?'第一排後方 '+(-p.z)+' 格':'由後第 '+(p.z+1)+' 格')+'，底高 '+p.y+' 層薄板。'+(part.directions?part.directions[p.r]+'。':p.r===2?'水平旋轉 180°。':part.w!==part.d?(p.r%2?'長邊前後向。':'長邊左右向。'):''))+'</p>'+instruction+'<div class="action-pair">'+(fallback?'':button('locate','定位','pin','minor'))+button('place',placeText,'plus','primary')+'</div><div class="action-pair step-actions">'+button('undo','上一步')+button('step','完成本步')+'</div>'+backShow()+'</div>';
+  return '<div class="build-panel"><span class="model-code">'+model.code+' ／ 第 '+pad(idx+1)+' 袋</span><div class="progress-track" aria-label="完成 '+progress+'%"><b style="width:'+progress+'%"></b></div><span class="status-slug">步驟 '+(state.step+1)+' / '+steps.length+'</span><h2>'+step.name+'</h2><p class="hint">'+step.hint+'</p><ul class="step-list">'+countParts(step.pieces).map(p=>'<li title="'+catalog.colors[p.color].name+' '+catalog.parts[p.part].name+'">'+thumbnail(p)+partID(p)+' ×'+p.count+'</li>').join('')+'</ul><strong>'+swatch(p.color)+color.name+' '+part.name+'</strong><p class="coords">本步第 '+(state.piece+1)+' / '+step.pieces.length+' 件 · 料號 '+partID(p)+'<br>'+(p.sideLabel?(p.sideLabel==='上'?'從上方壓入冠頂接孔。':'從'+p.sideLabel+'側扣入。'):local+'由左第 '+(p.x+1)+' 格、'+(p.z<0?'第一排後方 '+(-p.z)+' 格':'由後第 '+(p.z+1)+' 格')+'，底高 '+p.y+' 層薄板。'+(part.directions?part.directions[p.r]+'。':p.r===2?'水平旋轉 180°。':part.w!==part.d?(p.r%2?'長邊前後向。':'長邊左右向。'):''))+'</p>'+instruction+'<div class="action-pair">'+(fallback?'':button('locate','定位','pin','minor'))+button('place',placeText,'plus','primary')+'</div><div class="action-pair step-actions">'+button('undo','上一步')+button('step','完成本步')+'</div>'+backShow()+'</div>';
 }
 function flatView(items,next){
   const host=$('#viewport');host.replaceChildren();
@@ -343,7 +343,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dialog').open&
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 async function main(){
   const get=async (f,query='')=>{const r=await fetch('./data/'+f+'.json'+query);if(!r.ok)throw Error(f);return r.json()};
-  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null)]);
+  const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev,djiV3]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null),get('dji-sky-city-v3','?v=1').catch(()=>null)]);
   [catalog,models,tray,references]=[baseCatalog,baseModels,baseTray,baseRefs];
   if(r2?.model?.id==='giant6000-r2'&&r2.reference){
     const i=models.findIndex(m=>m.id==='giant6000');
@@ -358,14 +358,14 @@ async function main(){
     models.push(hall.model);
     references[hall.model.id]=hall.reference;
   }
-  for(const set of [djiRev,djiSet])if(dji(set?.model)&&set?.reference&&set?.catalog){
+  for(const set of [djiV3,djiRev,djiSet])if(dji(set?.model)&&set?.reference&&set?.catalog){
     Object.assign(catalog.parts,set.catalog.parts);
     Object.assign(catalog.colors,set.catalog.colors);
     models.push(set.model);references[set.model.id]=set.reference;
   }
   choose(new URL(location.href).searchParams.get('set'));paintIcons();
   try{
-    const {createViewer}=await import('./viewer.js?v=dji-catalog-2');
+    const {createViewer}=await import('./viewer.js?v=dji-catalog-3');
     engine=await createViewer($('#viewport'),catalog,()=>advance(false));await activateViewer();
   }catch(error){
     console.warn('3D 預覽載入失敗',error);fallback=true;render();
