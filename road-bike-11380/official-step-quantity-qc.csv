@@ -1,0 +1,364 @@
+﻿step,official_additions,digital_additions,result,evidence
+1,2,2,PASS,Direct sidebar
+2,1,1,PASS,Direct sidebar
+3,1,1,PASS,Direct sidebar
+4,1,1,PASS,Direct sidebar
+5,2,2,PASS,Direct sidebar
+6,3,3,PASS,Direct sidebar
+7,4,4,PASS,Direct sidebar
+8,4,4,PASS,Direct sidebar
+9,2,2,PASS,Direct sidebar
+10,2,2,PASS,Direct sidebar
+11,1,1,PASS,Direct sidebar
+12,2,2,PASS,Direct sidebar
+13,1,1,PASS,Direct sidebar
+14,2,2,PASS,Direct sidebar
+15,0,0,PASS,No first installation of an inventory part detected
+16,2,2,PASS,Direct sidebar
+17,2,2,PASS,Direct sidebar
+18,1,1,PASS,Direct sidebar
+19,2,2,PASS,Direct sidebar
+20,1,1,PASS,Direct sidebar
+21,2,2,PASS,Direct sidebar
+22,0,0,PASS,No first installation of an inventory part detected
+23,1,1,PASS,Direct sidebar
+24,4,4,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+25,2,2,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+26,4,4,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+27,8,8,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+28,8,8,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+29,10,10,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+30,2,2,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+31,8,8,PASS,Official p20: two mirrored/repeated copies; multiply per-copy sidebar
+32,0,0,PASS,No first installation of an inventory part detected
+33,2,2,PASS,Direct sidebar
+34,1,1,PASS,Direct sidebar
+35,1,1,PASS,Direct sidebar
+36,1,1,PASS,Direct sidebar
+37,2,2,PASS,Direct sidebar
+38,3,3,PASS,Direct sidebar
+39,4,4,PASS,Direct sidebar
+40,4,4,PASS,Direct sidebar
+41,2,2,PASS,Direct sidebar
+42,2,2,PASS,Direct sidebar
+43,1,1,PASS,Direct sidebar
+44,2,2,PASS,Direct sidebar
+45,1,1,PASS,Direct sidebar
+46,2,2,PASS,Direct sidebar
+47,0,0,PASS,No first installation of an inventory part detected
+48,2,2,PASS,Direct sidebar
+49,2,2,PASS,Direct sidebar
+50,1,1,PASS,Direct sidebar
+51,2,2,PASS,Direct sidebar
+52,1,1,PASS,Direct sidebar
+53,2,2,PASS,Direct sidebar
+54,0,0,PASS,No first installation of an inventory part detected
+55,1,1,PASS,p33 one brace; PDF repeats text layer
+56,0,0,PASS,No first installation of an inventory part detected
+57,0,0,PASS,No first installation of an inventory part detected
+58,6,6,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+59,4,4,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+60,6,6,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+61,6,6,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+62,6,6,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+63,6,6,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+64,2,2,PASS,Official p37: two mirrored/repeated copies; multiply per-copy sidebar
+65,0,0,PASS,No first installation of an inventory part detected
+66,1,1,PASS,"p36 bag header shows one large tire, installed p41"
+67,2,2,PASS,Direct sidebar
+68,2,2,PASS,Direct sidebar
+69,6,6,PASS,Direct sidebar
+70,12,12,PASS,Direct sidebar
+71,0,0,PASS,No first installation of an inventory part detected
+72,1,1,PASS,Direct sidebar
+73,1,1,PASS,Direct sidebar
+74,3,3,PASS,Direct sidebar
+75,3,3,PASS,Direct sidebar
+76,1,1,PASS,Direct sidebar
+77,1,1,PASS,Direct sidebar
+78,6,6,PASS,Direct sidebar
+79,12,12,PASS,Direct sidebar
+80,1,1,PASS,Direct sidebar
+81,1,1,PASS,Direct sidebar
+82,2,2,PASS,Direct sidebar
+83,3,3,PASS,Direct sidebar
+84,0,0,PASS,No first installation of an inventory part detected
+85,0,0,PASS,No first installation of an inventory part detected
+86,4,4,PASS,Direct sidebar
+87,1,1,PASS,Direct sidebar
+88,1,1,PASS,Direct sidebar
+89,1,1,PASS,Direct sidebar
+90,1,1,PASS,Direct sidebar
+91,1,1,PASS,Direct sidebar
+92,1,1,PASS,Direct sidebar
+93,2,2,PASS,Direct sidebar
+94,5,5,PASS,Direct sidebar
+95,1,1,PASS,Direct sidebar
+96,3,3,PASS,Direct sidebar
+97,1,1,PASS,Direct sidebar
+98,2,2,PASS,Direct sidebar
+99,1,1,PASS,Direct sidebar
+100,2,2,PASS,Direct sidebar
+101,2,2,PASS,Direct sidebar
+102,1,1,PASS,Direct sidebar
+103,0,0,PASS,No first installation of an inventory part detected
+104,3,3,PASS,Direct sidebar
+105,2,2,PASS,Direct sidebar
+106,1,1,PASS,Direct sidebar
+107,1,1,PASS,Direct sidebar
+108,1,1,PASS,Direct sidebar
+109,1,1,PASS,Direct sidebar
+110,2,2,PASS,Direct sidebar
+111,5,5,PASS,"p67 sidebar 1+1+2+1, nested pieces missed"
+112,1,1,PASS,Direct sidebar
+113,0,0,PASS,No first installation of an inventory part detected
+114,1,1,PASS,Direct sidebar
+115,3,3,PASS,Direct sidebar
+116,0,0,PASS,No first installation of an inventory part detected
+117,0,0,PASS,No first installation of an inventory part detected
+118,4,4,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+119,4,4,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+120,2,2,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+121,2,2,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+122,8,8,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+123,2,2,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+124,4,4,PASS,Official p72: two mirrored/repeated copies; multiply per-copy sidebar
+125,0,0,PASS,No first installation of an inventory part detected
+126,2,2,PASS,Direct sidebar
+127,2,2,PASS,Direct sidebar
+128,2,2,PASS,Direct sidebar
+129,1,1,PASS,Direct sidebar
+130,4,4,PASS,Direct sidebar
+131,4,4,PASS,Direct sidebar
+132,1,1,PASS,Direct sidebar
+133,3,3,PASS,Direct sidebar
+134,2,2,PASS,Direct sidebar
+135,1,1,PASS,Direct sidebar
+136,10,10,PASS,Direct sidebar
+137,1,1,PASS,Direct sidebar
+138,8,8,PASS,Direct sidebar
+139,1,1,PASS,Direct sidebar
+140,5,5,PASS,p82 five individual 1x entries
+141,2,2,PASS,Direct sidebar
+142,9,9,PASS,pp84–85 three unique 1x plus panel 6x
+143,2,2,PASS,Direct sidebar
+144,1,1,PASS,Direct sidebar
+145,1,1,PASS,Direct sidebar
+146,4,4,PASS,Direct sidebar
+147,1,1,PASS,Direct sidebar
+148,3,3,PASS,Direct sidebar
+149,0,0,PASS,No first installation of an inventory part detected
+150,3,3,PASS,Direct sidebar
+151,1,1,PASS,Direct sidebar
+152,5,5,PASS,p90 five individual 1x entries
+153,2,2,PASS,Direct sidebar
+154,1,1,PASS,Direct sidebar
+155,2,2,PASS,Direct sidebar
+156,8,8,PASS,Direct sidebar
+157,0,0,PASS,No first installation of an inventory part detected
+158,1,1,PASS,Direct sidebar
+159,2,2,PASS,Direct sidebar
+160,0,0,PASS,No first installation of an inventory part detected
+161,0,0,PASS,No first installation of an inventory part detected
+162,1,1,PASS,Direct sidebar
+163,2,2,PASS,Direct sidebar
+164,1,1,PASS,Direct sidebar
+165,1,1,PASS,Direct sidebar
+166,3,3,PASS,Direct sidebar
+167,3,3,PASS,Direct sidebar
+168,2,2,PASS,Direct sidebar
+169,2,2,PASS,Direct sidebar
+170,4,4,PASS,Direct sidebar
+171,4,4,PASS,Direct sidebar
+172,8,8,PASS,Direct sidebar
+173,0,0,PASS,No first installation of an inventory part detected
+174,2,2,PASS,Direct sidebar
+175,2,2,PASS,Direct sidebar
+176,1,1,PASS,Direct sidebar
+177,1,1,PASS,Direct sidebar
+178,2,2,PASS,Direct sidebar
+179,1,1,PASS,Direct sidebar
+180,4,4,PASS,Direct sidebar
+181,5,5,PASS,"p108 top box five distinct 1x, separate from #182"
+182,5,5,PASS,Direct sidebar
+183,9,9,PASS,Direct sidebar
+184,2,2,PASS,Direct sidebar
+185,11,11,PASS,Direct sidebar
+186,1,1,PASS,Direct sidebar
+187,1,1,PASS,Direct sidebar
+188,4,4,PASS,Direct sidebar
+189,2,2,PASS,Direct sidebar
+190,4,4,PASS,Direct sidebar
+191,9,9,PASS,Direct sidebar
+192,1,1,PASS,Direct sidebar
+193,2,2,PASS,Direct sidebar
+194,2,2,PASS,Direct sidebar
+195,5,5,PASS,Direct sidebar
+196,2,2,PASS,Direct sidebar
+197,3,3,PASS,Direct sidebar
+198,2,2,PASS,Direct sidebar
+199,2,2,PASS,Direct sidebar
+200,2,2,PASS,Direct sidebar
+201,0,0,PASS,No first installation of an inventory part detected
+202,1,1,PASS,Direct sidebar
+203,3,3,PASS,Direct sidebar
+204,2,2,PASS,Direct sidebar
+205,6,6,PASS,p118 box four 1x plus 2x
+206,1,1,PASS,Direct sidebar
+207,1,1,PASS,Direct sidebar
+208,2,2,PASS,Direct sidebar
+209,4,4,PASS,Direct sidebar
+210,9,9,PASS,Direct sidebar
+211,3,3,PASS,Direct sidebar
+212,2,2,PASS,Direct sidebar
+213,6,6,PASS,p122 box four 1x plus 2x
+214,1,1,PASS,Direct sidebar
+215,1,1,PASS,Direct sidebar
+216,1,1,PASS,Direct sidebar
+217,4,4,PASS,Direct sidebar
+218,2,2,PASS,Direct sidebar
+219,3,3,PASS,Direct sidebar
+220,3,3,PASS,Direct sidebar
+221,3,3,PASS,Direct sidebar
+222,2,2,PASS,Direct sidebar
+223,1,1,PASS,Direct sidebar
+224,2,2,PASS,Direct sidebar
+225,1,1,PASS,Direct sidebar
+226,5,5,PASS,Direct sidebar
+227,1,1,PASS,Direct sidebar
+228,0,0,PASS,No first installation of an inventory part detected
+229,1,1,PASS,Direct sidebar
+230,0,0,PASS,No first installation of an inventory part detected
+231,1,1,PASS,Direct sidebar
+232,2,2,PASS,Direct sidebar
+233,3,3,PASS,Direct sidebar
+234,3,3,PASS,Direct sidebar
+235,5,5,PASS,Direct sidebar
+236,4,4,PASS,Direct sidebar
+237,2,2,PASS,Direct sidebar
+238,1,1,PASS,Direct sidebar
+239,3,3,PASS,Direct sidebar
+240,2,2,PASS,Direct sidebar
+241,1,1,PASS,Direct sidebar
+242,4,4,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+243,2,2,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+244,2,2,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+245,2,2,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+246,2,2,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+247,4,4,PASS,Official p143: two mirrored/repeated copies; multiply per-copy sidebar
+248,0,0,PASS,No first installation of an inventory part detected
+249,2,2,PASS,Direct sidebar
+250,4,4,PASS,Direct sidebar
+251,2,2,PASS,Direct sidebar
+252,4,4,PASS,Direct sidebar
+253,6,6,PASS,Direct sidebar
+254,8,8,PASS,Direct sidebar
+255,10,10,PASS,Direct sidebar
+256,2,2,PASS,Direct sidebar
+257,4,4,PASS,Direct sidebar
+258,2,2,PASS,Direct sidebar
+259,2,2,PASS,Direct sidebar
+260,2,2,PASS,Direct sidebar
+261,0,0,PASS,No first installation of an inventory part detected
+262,4,4,PASS,Direct sidebar
+263,2,2,PASS,Direct sidebar
+264,2,2,PASS,Direct sidebar
+265,6,6,PASS,Direct sidebar
+266,2,2,PASS,Direct sidebar
+267,3,3,PASS,Direct sidebar
+268,2,2,PASS,Direct sidebar
+269,2,2,PASS,Direct sidebar
+270,2,2,PASS,Direct sidebar
+271,1,1,PASS,Direct sidebar
+272,2,2,PASS,Direct sidebar
+273,6,6,PASS,Direct sidebar
+274,1,1,PASS,Direct sidebar
+275,5,5,PASS,Direct sidebar
+276,0,0,PASS,No first installation of an inventory part detected
+277,2,2,PASS,Direct sidebar
+278,2,2,PASS,Direct sidebar
+279,2,2,PASS,Direct sidebar
+280,1,1,PASS,Direct sidebar
+281,2,2,PASS,Direct sidebar
+282,6,6,PASS,Direct sidebar
+283,0,0,PASS,No first installation of an inventory part detected
+284,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+285,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+286,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+287,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+288,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+289,6,6,PASS,Official p169: two mirrored/repeated copies; multiply per-copy sidebar
+290,0,0,PASS,No first installation of an inventory part detected
+291,1,1,PASS,"p168 bag header shows one large tire, installed p174"
+292,2,2,PASS,Direct sidebar
+293,2,2,PASS,Direct sidebar
+294,6,6,PASS,Direct sidebar
+295,12,12,PASS,Direct sidebar
+296,0,0,PASS,No first installation of an inventory part detected
+297,1,1,PASS,Direct sidebar
+298,4,4,PASS,Direct sidebar
+299,2,2,PASS,Direct sidebar
+300,1,1,PASS,Direct sidebar
+301,1,1,PASS,Direct sidebar
+302,1,1,PASS,Direct sidebar
+303,1,1,PASS,Direct sidebar
+304,6,6,PASS,Direct sidebar
+305,12,12,PASS,Direct sidebar
+306,4,4,PASS,Direct sidebar
+307,2,2,PASS,Direct sidebar
+308,0,0,PASS,No first installation of an inventory part detected
+309,4,4,PASS,Direct sidebar
+310,4,4,PASS,Direct sidebar
+311,1,1,PASS,Direct sidebar
+312,3,3,PASS,Direct sidebar
+313,2,2,PASS,Direct sidebar
+314,2,2,PASS,Direct sidebar
+315,0,0,PASS,No first installation of an inventory part detected
+316,72,72,PASS,Direct sidebar
+317,0,0,PASS,No first installation of an inventory part detected
+318,0,0,PASS,No first installation of an inventory part detected
+319,2,2,PASS,Direct sidebar
+320,2,2,PASS,Direct sidebar
+321,1,1,PASS,Direct sidebar
+322,4,4,PASS,Direct sidebar
+323,2,2,PASS,Direct sidebar
+324,8,8,PASS,Direct sidebar
+325,0,0,PASS,No first installation of an inventory part detected
+326,2,2,PASS,Direct sidebar
+327,1,1,PASS,Direct sidebar
+328,2,2,PASS,Direct sidebar
+329,1,1,PASS,Direct sidebar
+330,2,2,PASS,Direct sidebar
+331,1,1,PASS,Direct sidebar
+332,4,4,PASS,Direct sidebar
+333,1,1,PASS,Direct sidebar
+334,3,3,PASS,Direct sidebar
+335,2,2,PASS,Direct sidebar
+336,2,2,PASS,Direct sidebar
+337,6,6,PASS,p209 sidebar six 1x
+338,6,6,PASS,p210 nested lever six 1x
+339,0,0,PASS,No first installation of an inventory part detected
+340,2,2,PASS,Direct sidebar
+341,1,1,PASS,Direct sidebar
+342,2,2,PASS,Direct sidebar
+343,1,1,PASS,Direct sidebar
+344,2,2,PASS,Direct sidebar
+345,1,1,PASS,Direct sidebar
+346,4,4,PASS,Direct sidebar
+347,1,1,PASS,Direct sidebar
+348,3,3,PASS,Direct sidebar
+349,2,2,PASS,Direct sidebar
+350,2,2,PASS,Direct sidebar
+351,6,6,PASS,p217 sidebar six 1x
+352,6,6,PASS,p218 nested lever six 1x
+353,0,0,PASS,No first installation of an inventory part detected
+354,9,9,PASS,p220 subassembly five 1x plus two 2x
+355,2,2,PASS,Direct sidebar
+356,1,1,PASS,Direct sidebar
+357,1,1,PASS,Direct sidebar
+358,1,1,PASS,Direct sidebar
+359,1,1,PASS,Direct sidebar
+360,1,1,PASS,Direct sidebar
+361,1,1,PASS,Direct sidebar
+362,5,5,PASS,p225 sidebar five 1x; 1:1 length labels are not new parts
+363,0,0,PASS,No first installation of an inventory part detected
