@@ -166,3 +166,8 @@ python tools/lego_bom.py --check --require-reviewed
 - [完成模型及逐件組裝](https://pc007ya.github.io/TSMC_LEGO/?set=taichung-city-hall) · [專題導覽](downloads/taichung-city-hall/architecture.pdf) · [離線完整圖解](downloads/taichung-city-hall/manual.html) · [LEGO 官方料號表](downloads/taichung-city-hall/bom.csv)
 - 5,414 件、19 袋、467 步；104 × 72 凸點。依市府平面與景觀設計團隊照片做府前／府後主軸、兩翼中庭、懸吊集會堂、川堂與銀藍帷幕。和綠美圖、市議會及臺中州廳分開。
 - 數位檢查各步扣接與碰撞、中央兩階空跨，未做實體承載測試。可重新執行 `python tools/taichung_city_hall.py` 與 `python tools/package_taichung_city_hall.py`。
+
+### 開盒封面
+
+盒面使用 FABFORM 自有識別。以同一套資訊層級呈現建築名稱、模型實際件數、分袋數及模型編號，系列用不同的底條色。正面主圖是各自的 3D 模型，不是 LEGO 商品照。版型參考官方 [巴黎聖母院](https://www.lego.com/en-us/product/notre-dame-de-paris-21061) 及 [特雷維噴泉](https://www.lego.com/en-us/product/trevi-fountain-21062) 的黑底、主模型與底部規格帶；不使用其商標或商品版面。
+更新任何模型後，以 `python3 tools/box_covers.py --model MODEL_ID` 產生對應的透明 WebP；省略 `--model` 可重建全系列。若透明圖未載入，盒面仍使用現有模型預覽，可開盒及繼續組裝。

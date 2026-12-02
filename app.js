@@ -163,9 +163,34 @@ function overview(){
   const editionLink=alternate?'<a class="edition-link" href="?set='+alternate.id+'" data-edition="'+alternate.id+'">'+(model.id==='giant6000-r2'?'看舊版 · 6,000 件':model.standardId?'看原版 · '+pieceCount(alternate).toLocaleString('en-US')+' 件':'開啟 6,000 件高精度版')+'</a><button type="button" class="edition-compare" data-action="compare">兩版並排看</button>':'';
   return code()+'<h2>'+model.name+'</h2>'+editionLink+'<p class="english" lang="en">'+model.en+'</p><p class="desc">'+model.description+'</p>'+viewButtons()+'<p id="view-note" class="view-note" hidden></p>'+stats()+'<button class="source-summary" data-action="references">'+sourceLabel+' ›</button>'+button('start',state?.stage==='done'?'重新組裝':state?'繼續組裝':'開始組裝','box','primary')+button('bom','查看零件表','list');
 }
+const boxTitles={
+  fab15a:'台中晶圓十五 A 廠',fab15b:'台中晶圓十五 B 廠',fab25:'台中 F25 新廠',
+  giant:'巨大集團中科總部',dajia:'巨大大甲日南廠',giant6000:'巨大集團中科總部',
+  'giant6000-r2':'巨大集團中科總部',dajia6000:'巨大大甲日南廠',
+  fab15a6000:'台積電 Fab 15A',fab15b6000:'台積電 Fab 15B',fab256000:'台積電 Fab 25 P1',
+  ntt6000:'臺中國家歌劇院','green-museumbrary':'臺中綠美圖','taichung-city-hall':'臺中市政府',
+  'dji-sky-city':'大疆天空之城','dji-sky-city-v2':'大疆天空之城','dji-sky-city-v3':'大疆天空之城',
+};
+const escBox=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 function sealedBox(){
-  return '<button class="kitbox" data-action="openbox" aria-label="打開模型盒"><img src="'+preview(model)+'" alt=""><span class="box-top">FABFORM</span><span class="box-label"><strong>'+model.name+'</strong><em>'+model.code+'</em></span></button>'
+  const series=seriesOf(model), name=escBox(boxTitles[model.id]||model.name);
+  const id=encodeURIComponent(model.id);
+  const portrait=dji(model)||['twin','giant','giant6000','giant6000-r2'].includes(model.id);
+  return `<button class="kitbox" type="button" data-action="openbox" data-box-series="${escBox(series)}" data-box-shape="${portrait?'tower':'panorama'}" aria-label="打開 ${escBox(model.name)} 模型盒">
+    <span class="kitbox-front">
+      <span class="kitbox-mast"><span class="kitbox-brand">FABFORM<span>建築積木</span></span><span class="kitbox-series">${escBox(seriesNames[series]||'建築圖鑑')}</span></span>
+      <span class="kitbox-title"><strong>${name}</strong><small lang="en">${escBox(model.en)}</small></span>
+      <span class="kitbox-hero"><img src="./assets/box-covers/${id}.webp" data-box-fallback="${escBox(preview(model))}" alt="" decoding="async"></span>
+      <span class="kitbox-spec"><span class="kitbox-code">${escBox(model.code)}</span><span><b>${all.length.toLocaleString('en-US')}</b> 件</span><span><b>${bags.length}</b> 袋</span><span class="kitbox-open" aria-hidden="true">開盒 <span>↗</span></span></span>
+    </span>
+  </button>`;
 }
+document.addEventListener('error',e=>{
+  const im=e.target;
+  if(im instanceof HTMLImageElement&&im.dataset.boxFallback){
+    im.classList.add('kitbox-fallback');const url=im.dataset.boxFallback;delete im.dataset.boxFallback;im.src=url;
+  }
+},true);
 function bagObject(idx){
   const bag=bags[idx],picks=countParts(bag.steps.flatMap(s=>s.pieces)).slice(0,6);
   const packet='<button class="pack" data-action="openbag" aria-label="拆開第 '+(idx+1)+' 袋"><em>FABFORM / '+model.code+'</em><strong>'+pad(idx+1)+'</strong><div class="mini-bricks">'+picks.map(thumbnail).join('')+'</div><span>'+bag.count+' 件 · '+bag.steps.length+' 步</span></button>';
@@ -174,7 +199,7 @@ function bagObject(idx){
 }
 function guide(){
   const step=steps[state.step],idx=step.bag,bag=bags[idx];
-  if(mode==='box')return code()+'<h2>打開模型盒</h2><p class="english">'+model.name+'</p><p class="desc">盒內有一本組裝手冊和 '+bags.length+' 袋編號零件。點盒面打開包裝，從第 01 袋開始。</p>'+stats()+button('openbox','打開盒蓋','box','primary')+backShow();
+  if(mode==='box')return code()+'<h2>打開模型盒</h2><p class="english">'+model.name+'</p>'+stats()+button('openbox','打開盒蓋','box','primary')+backShow();
   if(mode==='bag')return code()+'<h2>第 '+pad(idx+1)+' 袋</h2><p class="english">'+bag.name+'</p><p class="desc">取出本袋的 '+bag.count+' 件積木，依 '+bag.steps.length+' 個步驟組合。點零件袋拆封，就能看見第一個安裝位置。</p>'+button('openbag','拆開第 '+pad(idx+1)+' 袋','bag','primary')+button('bagparts','核對本袋零件','list')+backShow();
   if(mode==='done')return code()+'<h2>組裝完成</h2><p class="english">'+model.name+' / '+all.length+' 件已就位</p><p class="desc">拖曳模型查看完成後的每一面，或打開手冊重看任何步驟。</p>'+stats()+button('overview','欣賞完成模型','check','primary')+button('manual','開啟組裝手冊','book');
   const p=stagePiece(),part=catalog.parts[p.part],color=catalog.colors[p.color];
@@ -213,7 +238,7 @@ function render(){
   $('#stage-stickers').textContent='貼紙特寫 · '+labels.length;
   $('#detail').innerHTML=mode==='overview'?overview():guide();
   const layer=$('#object-layer'),packaging=mode==='box'||mode==='bag';
-  layer.hidden=!packaging;layer.classList.remove('unbox');
+  layer.hidden=!packaging;layer.classList.remove('unbox');layer.classList.toggle('object-layer--box',mode==='box');
   layer.innerHTML=mode==='box'?sealedBox():mode==='bag'?bagObject(steps[state.step].bag):'';
   $('.camera-controls').hidden=packaging||!viewer;
   $('#mode-label').textContent=({overview:fallback?'模型預覽':'3D 模型',box:'盒裝模型',bag:'零件袋',build:fallback?'俯視定位圖':'組裝視圖',done:'完成模型'})[mode];

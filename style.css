@@ -30,3 +30,83 @@ dialog{border:1px solid #bdc9bd;border-radius:14px;width:min(760px,calc(100% - 2
 .edition-comparison figure{min-width:0;margin:0}.edition-comparison img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#d1d3d2}
 .edition-comparison figcaption{padding:.5rem 0;display:grid;gap:.3rem}.edition-comparison small{color:#495d56}.edition-comparison a{color:#245a49}
 @media(max-width:520px){.edition-comparison{grid-template-columns:1fr}.edition-comparison img{max-height:150px}}
+
+/* FABFORM collector packaging: original identity; all text stays real and accessible. */
+.object-layer--box {
+  container-type: inline-size;
+  background:radial-gradient(ellipse at 50% 35%,#fdfcf7 0%,#e8eae1 50%,#c9d0c6 100%);
+  padding:26px 30px 38px 22px;
+}
+.kitbox {
+  --foil:#d5a58f; --halo:#854e3f; --orb:#384b4d;
+  width:min(92%,610px); aspect-ratio:1.63;
+  text-align:left;color:#faf5e9;border:0;border-radius:3px;
+  background:transparent;box-shadow:none;
+  transform:perspective(1300px) rotateX(2.5deg) rotateY(-8deg) translateY(-4px);
+  transform-origin:50% 53%;isolation:isolate;
+  transition:transform .28s ease,filter .28s ease;
+}
+.kitbox[data-box-series="culture"]{--foil:#d5cbb4;--halo:#9b7351;--orb:#4d493e}
+.kitbox[data-box-series="taichung"]{--foil:#ccd69b;--halo:#647742;--orb:#4f5345}
+.kitbox[data-box-series="international"]{--foil:#a8d9f3;--halo:#446d85;--orb:#26475f}
+.kitbox[data-box-series="collector"]{--foil:#f0af7b;--halo:#93614c;--orb:#454344}
+.kitbox[data-box-series="fab-collector"]{--foil:#c7cde9;--halo:#52637e;--orb:#384856}
+.kitbox:before,.kitbox:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.kitbox:before{width:18px;height:100%;left:100%;top:0;transform:skewY(27deg);transform-origin:0 0;
+  background:linear-gradient(180deg,#333d41,#172328 82%,var(--halo));border-radius:0 2px 2px 0}
+.kitbox:after{width:100%;height:9px;left:0;top:100%;transform:skewX(62deg);transform-origin:0 0;
+  background:linear-gradient(90deg,#232c2e,#303b3f)}
+.kitbox:hover,.kitbox:focus-visible{transform:perspective(1300px) rotateX(1.5deg) rotateY(-4deg) translateY(-7px)}
+.kitbox:focus-visible{outline:3px solid #986345;outline-offset:6px}
+.kitbox-front{position:absolute;inset:0;display:block;overflow:hidden;border:1px solid #e5dec32e;border-radius:3px;
+  box-shadow:0 22px 30px #2a342e48,0 2px 4px #141b195e;background:
+    radial-gradient(ellipse at 54% 64%,var(--orb),transparent 61%),
+    linear-gradient(138deg,#182024 0%,#10191e 51%,#10181b 100%)}
+.kitbox-mast{position:absolute;z-index:2;top:6.2%;left:5.3%;right:5.3%;display:flex;justify-content:space-between;align-items:center}
+.kitbox-brand{color:#fff1dc;font:850 clamp(9px,2.05cqw,15px)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+  display:flex;align-items:center;gap:.55em}
+.kitbox-brand::before{content:"";display:block;width:.53em;height:.72em;background:var(--foil);transform:skewY(-19deg)}
+.kitbox-brand>span,.kitbox-series{color:#d7d4c7;font:600 clamp(7px,1.5cqw,11px)/1 system-ui,sans-serif;letter-spacing:.11em}
+.kitbox-series{color:var(--foil);border-bottom:1px solid var(--halo);padding-bottom:.25em}
+.kitbox-title{position:absolute;z-index:2;top:16%;left:5.3%;right:5.3%;display:grid;gap:4px}
+.kitbox-title strong{font:780 clamp(14px,4.3cqw,34px)/1.12 "Noto Sans TC","PingFang TC",system-ui,sans-serif;letter-spacing:.032em}
+.kitbox-title small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--foil);
+  font:590 clamp(7px,1.65cqw,12px)/1.18 ui-sans-serif,system-ui,sans-serif;letter-spacing:.065em}
+.kitbox-hero{position:absolute;display:block;left:4.7%;right:4.7%;top:32.8%;bottom:11.5%;isolation:isolate}
+.kitbox-hero::before{content:"";position:absolute;inset:-3% 4% -2%;z-index:-1;opacity:.55;
+  background:radial-gradient(ellipse at 50% 65%,var(--halo),transparent 68%)}
+.kitbox-hero::after{content:"";position:absolute;z-index:-1;bottom:1%;left:9%;right:9%;height:19%;
+  background:radial-gradient(ellipse,#050505a8,transparent 66%);filter:blur(5px)}
+.kitbox .kitbox-hero img{position:relative;display:block;inset:auto;width:100%;height:100%;object-fit:contain;
+  object-position:center 91%;filter:drop-shadow(0 5px 6px #080c1090)}
+.kitbox .kitbox-hero img.kitbox-fallback{object-fit:contain;border-radius:3px}
+.kitbox-spec{position:absolute;bottom:0;left:0;right:0;height:10.8%;display:flex;align-items:center;gap:1em;
+  padding:0 5.3%;color:#151c1d;background:repeating-linear-gradient(118deg,#ffffff1f 0 1px,transparent 1px 11px),var(--foil);
+  font:620 clamp(8px,1.9cqw,14px)/1 system-ui,sans-serif;white-space:nowrap}
+.kitbox-code{font:800 .87em/1 ui-monospace,monospace;letter-spacing:.05em;padding-right:.85em;border-right:1px solid #282d3254}
+.kitbox-spec b{font-weight:850;font-variant-numeric:tabular-nums}
+.kitbox-open{margin-left:auto;font-weight:790}
+.kitbox-open span{margin-left:.25em;font-size:1.2em}
+.unbox .kitbox{animation:fabform-open-box .36s ease-in both}
+@keyframes fabform-open-box {
+  from{opacity:1;transform:perspective(1300px) rotateX(2.5deg) rotateY(-8deg) translateY(-4px)}
+  to{opacity:0;transform:perspective(1000px) rotateX(-32deg) rotateY(-8deg) translateY(-34px) scale(1.025)}
+}
+@media(max-width:620px){
+  .object-layer--box{padding:24px 18px 31px 14px}
+  .kitbox{width:96%;aspect-ratio:1.58}
+  .kitbox-title{gap:3px}
+  .kitbox:before{width:10px}
+  .kitbox:after{height:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kitbox{transition:none}
+  .unbox .kitbox{animation:none}
+}
+/* Towers get the height they need; keep their copy to the left of the art. */
+.kitbox[data-box-shape="tower"] .kitbox-title{top:29%;right:55%;gap:6px}
+.kitbox[data-box-shape="tower"] .kitbox-title small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kitbox[data-box-shape="tower"] .kitbox-hero{left:47%;right:4.7%;top:14%;bottom:11.5%}
+.kitbox[data-box-shape="tower"] .kitbox-hero::before{inset:-3% -9% -2% -39%}
+.kitbox[data-box-shape="tower"] .kitbox-hero img{object-position:center 80%}
+.stage:has(.object-layer--box) .fallback-note{display:none}
