@@ -181,7 +181,7 @@ const companyFor=m=>{
   if(m.id==='taichung-city-hall')return ['臺中市政府','','civic'];
   return ['台積電','tsmc.svg',['fab25','fab256000'].includes(m.id)?'construction':'campus'];
 };
-const boxEnglish=m=>dji(m)?'DJI Sky City':m.en;
+const boxEnglish=m=>dji(m)?'DJI Sky City':m.id==='dajia6000'?'Giant Manufacturing · Dajia Rinan Plant':m.en;
 function sealedBox(){
   const name=escBox(boxTitles[model.id]||model.name), id=encodeURIComponent(model.id);
   const [owner,logo,setting]=companyFor(model);
