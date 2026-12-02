@@ -169,5 +169,6 @@ python tools/lego_bom.py --check --require-reviewed
 
 ### 開盒封面
 
-盒面使用 FABFORM 自有識別。以同一套資訊層級呈現建築名稱、模型實際件數、分袋數及模型編號，系列用不同的底條色。正面主圖是各自的 3D 模型，不是 LEGO 商品照。版型參考官方 [巴黎聖母院](https://www.lego.com/en-us/product/notre-dame-de-paris-21061) 及 [特雷維噴泉](https://www.lego.com/en-us/product/trevi-fountain-21062) 的黑底、主模型與底部規格帶；不使用其商標或商品版面。
+盒面參考 [LEGO 76487](https://www.lego.com/en-us/product/hogwarts-express-platform-9-76487) 的滿版場景與左側資訊層級，不使用 LEGO、Harry Potter 或其商品圖。各建築使用自身的 3D 渲染，場景為原創示意，不是實際基地復原。封面只印建築名稱、實際件數與相關企業或場館識別；版本號、袋數及開盒指令留在盒面外。企業與場館的現有識別來源見 `assets/decals/CREDITS.md`；未使用圖形標誌時，以機構全名識別。這是獨立的積木重構，非官方商品。
+
 更新任何模型後，以 `python3 tools/box_covers.py --model MODEL_ID` 產生對應的透明 WebP；省略 `--model` 可重建全系列。若透明圖未載入，盒面仍使用現有模型預覽，可開盒及繼續組裝。

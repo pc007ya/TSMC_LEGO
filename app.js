@@ -172,16 +172,27 @@ const boxTitles={
   'dji-sky-city':'大疆天空之城','dji-sky-city-v2':'大疆天空之城','dji-sky-city-v3':'大疆天空之城',
 };
 const escBox=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const companyFor=m=>{
+  if(dji(m))return ['大疆','', 'skyline'];
+  if(m.id==='ribbon')return ['JASM','jasm.svg','campus'];
+  if(['giant','giant6000','giant6000-r2','dajia','dajia6000'].includes(m.id))return ['GIANT GROUP','giant-group.svg','cycling'];
+  if(m.id==='ntt6000')return ['臺中國家歌劇院','ntt-sign.svg','culture'];
+  if(m.id==='green-museumbrary')return ['臺中綠美圖','','culture'];
+  if(m.id==='taichung-city-hall')return ['臺中市政府','','civic'];
+  return ['台積電','tsmc.svg',['fab25','fab256000'].includes(m.id)?'construction':'campus'];
+};
+const boxEnglish=m=>dji(m)?'DJI Sky City':m.en;
 function sealedBox(){
-  const series=seriesOf(model), name=escBox(boxTitles[model.id]||model.name);
-  const id=encodeURIComponent(model.id);
-  const portrait=dji(model)||['twin','giant','giant6000','giant6000-r2'].includes(model.id);
-  return `<button class="kitbox" type="button" data-action="openbox" data-box-series="${escBox(series)}" data-box-shape="${portrait?'tower':'panorama'}" aria-label="打開 ${escBox(model.name)} 模型盒">
+  const name=escBox(boxTitles[model.id]||model.name), id=encodeURIComponent(model.id);
+  const [owner,logo,setting]=companyFor(model);
+  const mark=logo?`<img class="kitbox-logo" src="./assets/decals/${logo}" alt="${escBox(owner)}">`:`<span class="kitbox-owner">${escBox(owner)}</span>`;
+  return `<button class="kitbox" type="button" data-action="openbox" data-box-setting="${setting}" data-box-shape="${dji(model)?'tower':'panorama'}" aria-label="打開 ${escBox(model.name)} 模型盒">
+    <span class="kitbox-spine" aria-hidden="true"><span>${name}</span></span>
     <span class="kitbox-front">
-      <span class="kitbox-mast"><span class="kitbox-brand">FABFORM<span>建築積木</span></span><span class="kitbox-series">${escBox(seriesNames[series]||'建築圖鑑')}</span></span>
-      <span class="kitbox-title"><strong>${name}</strong><small lang="en">${escBox(model.en)}</small></span>
+      <span class="kitbox-mast">${mark}</span>
       <span class="kitbox-hero"><img src="./assets/box-covers/${id}.webp" data-box-fallback="${escBox(preview(model))}" alt="" decoding="async"></span>
-      <span class="kitbox-spec"><span class="kitbox-code">${escBox(model.code)}</span><span><b>${all.length.toLocaleString('en-US')}</b> 件</span><span><b>${bags.length}</b> 袋</span><span class="kitbox-open" aria-hidden="true">開盒 <span>↗</span></span></span>
+      <span class="kitbox-title"><strong>${name}</strong><small lang="en">${escBox(boxEnglish(model))}</small></span>
+      <span class="kitbox-spec"><b>${all.length.toLocaleString('en-US')}</b> 件</span>
     </span>
   </button>`;
 }
@@ -242,7 +253,7 @@ function render(){
   layer.innerHTML=mode==='box'?sealedBox():mode==='bag'?bagObject(steps[state.step].bag):'';
   $('.camera-controls').hidden=packaging||!viewer;
   $('#mode-label').textContent=({overview:fallback?'模型預覽':'3D 模型',box:'盒裝模型',bag:'零件袋',build:fallback?'俯視定位圖':'組裝視圖',done:'完成模型'})[mode];
-  $('#stage-caption').textContent=packaging?'點擊包裝拆封':mode==='build'?'橘色框為本件位置':fallback?'完成模型預覽':'拖曳旋轉 · 滾動縮放';
+  $('#stage-caption').textContent=packaging?(mode==='box'?'點盒面或「打開盒蓋」':'點擊零件袋拆封'):mode==='build'?'橘色框為本件位置':fallback?'完成模型預覽':'拖曳旋轉 · 滾動縮放';
   $('#bag-summary').textContent=bags.length+' 袋 ／ '+all.length+' 件';
   $('#bag-list').innerHTML=bags.map((b,i)=>'<button class="bag-card" data-bag="'+i+'"><span class="bag-glyph">'+icon('bag')+'</span><span><strong>'+b.name+'</strong><small>BAG '+pad(i+1)+' · '+b.count+' 件</small></span></button>').join('');
   if(mode==='build'&&state.step===0&&state.piece===0) $('[data-action="undo"]').disabled=true;
