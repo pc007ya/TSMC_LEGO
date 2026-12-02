@@ -31,6 +31,10 @@ function update(){
  $('#bag-manual').href=guide+'#page='+bags[bag][0];
  $('#ride').setAttribute('aria-pressed',String(drive==='ride'));
  $('#coast').setAttribute('aria-pressed',String(drive==='coast'));
+ stage.dataset.mode=mode;stage.dataset.bag=show?'all':String(bag+1);stage.dataset.drive=drive;
+ const cell=show?0:bag+1,staticArt=$('#fallback');
+ staticArt.style.backgroundPosition=(cell%3*50)+'% '+(Math.floor(cell/3)*50)+'%';
+ staticArt.setAttribute('aria-label',show?'完成公路車預覽':'第 '+(bag+1)+' 袋 '+bags[bag][1]+' 預覽');
  if(!model)return;
  for(let i=0;i<8;i++)model.phases[i].visible=show||i<=bag;
  model.stand.visible=show?state.stand:true;
@@ -38,7 +42,6 @@ function update(){
  model.lamp.visible=show?state.lamp:true;
  const shift=show&&!state.stand?-.045:0;
  model.stand.parent.position.y=shift;
- stage.dataset.mode=mode;stage.dataset.bag=show?'all':String(bag+1);stage.dataset.drive=drive;
  draw?.();
 }
 function selectBag(i,write=true){
@@ -104,5 +107,5 @@ try{
   requestAnimationFrame(animate);
  }
  requestAnimationFrame(animate);stage.dataset.renderer='3d';
-}catch(e){console.error(e);$('#render-error').hidden=false;stage.dataset.renderer='fallback';for(const id of ['side','home','ride','coast'])$('#'+id).disabled=true;}
+}catch(e){console.error(e);$('#render-error').hidden=false;$('#fallback').hidden=false;stage.dataset.renderer='fallback';for(const id of ['side','home','ride','coast'])$('#'+id).disabled=true;for(const el of document.querySelectorAll('[data-part]'))el.disabled=true;}
 update();
