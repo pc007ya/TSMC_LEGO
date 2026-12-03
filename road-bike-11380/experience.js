@@ -27,7 +27,7 @@ function enter(s){
  document.body.dataset.experience=s===1?'build':'model';
  $('road-intro').hidden=true;$('viewer-layout').hidden=false;$('rebox').hidden=false;
  if(window.roadSetStep)window.roadSetStep(s);
- loadViewer??=import('./viewer.js?v=retail-11380').catch(err=>{
+ loadViewer??=import('./viewer.js?v=play-20261203').catch(err=>{
   $('loading').textContent='無法載入互動 3D，仍可查看盒裝料表及下載 CSV。';console.warn(err);
  });
  $('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
@@ -37,7 +37,7 @@ function enter(s){
 $('open-box').onclick=$('open-cover').onclick=openBox;
 $('start-build').onclick=()=>enter(1);$('view-complete').onclick=()=>enter(363);
 $('rebox').onclick=()=>{
- $('stop').click();$('viewer-layout').hidden=true;$('rebox').hidden=true;
+ window.roadPauseAssembly?.();$('stop').click();$('viewer-layout').hidden=true;$('rebox').hidden=true;
  $('road-intro').hidden=false;document.body.dataset.experience='box';resetBox();
  $('road-intro').scrollIntoView({block:'nearest'});$('open-box').focus({preventScroll:true});
 };
