@@ -49,23 +49,35 @@ function download(name,href){const a=el('a',name);a.href=href;a.download='';retu
 function panel(title){$('road-dialog-title').textContent=title;body.replaceChildren();dialog.showModal();}
 $('show-bom').onclick=async()=>{
  panel('零件 BOM');
- const note=el('p','盒裝共 1,015 件，含 1 件橘色拆件器。');
+ const note=el('p','套裝共 1,015 件：8 個組裝袋合計 1,014 件，另含 1 件隨盒拆件器。');
  const status=el('p','讀取料表…');status.setAttribute('role','status');
- body.append(note,download('下載 BOM CSV','bom.csv'),status);
+ body.append(note,download('下載 BOM CSV','bom-by-bag.csv'),status);
  try{
-  bomRequest??=fetch('bom.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).catch(err=>{bomRequest=null;throw err;});
-  const content=await bomRequest;if(!status.isConnected)return;
-  const rows=content.trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
-  const input=document.createElement('input');input.className='bom-search';input.type='search';input.placeholder='搜尋 LEGO 官方元素號';input.setAttribute('aria-label',input.placeholder);
+  bomRequest??=fetch('bom-by-bag.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).catch(err=>{bomRequest=null;throw err;});
+  const {rows,columns}=await bomRequest;if(!status.isConnected)return;
+  const input=document.createElement('input');input.className='bom-search';input.type='search';input.placeholder='搜尋 LEGO 元素料號';input.setAttribute('aria-label',input.placeholder);
   const table=document.createElement('table'), head=table.createTHead().insertRow(), data=table.createTBody();
-  for(const name of ['LEGO 官方元素號','數量','說明書頁碼']){const th=el('th',name);th.scope='col';head.append(th);}
+  for(const name of ['零件小圖','料號','數量','出現袋號']){const th=el('th',name);th.scope='col';head.append(th);}
   const wrap=document.createElement('div');wrap.className='bom-wrap';wrap.append(table);
+  const height=Math.ceil(rows.length/columns);
   function renderRows(){
-   const filtered=rows.filter(([id])=>id.includes(input.value.trim()));
-   data.replaceChildren(...filtered.map(r=>{const row=document.createElement('tr');row.append(...r.map(x=>el('td',x)));return row;}));
-   status.textContent=filtered.length+' 種元素 · '+filtered.reduce((a,r)=>a+Number(r[1]),0).toLocaleString('en-US')+' 件';
+   const filtered=rows.filter(r=>r.element.includes(input.value.trim()));
+   data.replaceChildren(...filtered.map(({element,quantity,bags,tile})=>{
+    const row=document.createElement('tr'), pic=row.insertCell(), tileEl=document.createElement('span');
+    tileEl.className='road-bom-tile';tileEl.setAttribute('aria-hidden','true');
+    tileEl.style.backgroundSize=(100*columns)+'% '+(100*height)+'%';
+    tileEl.style.backgroundPosition=(100*(tile%columns)/(columns-1))+'% '+(100*Math.floor(tile/columns)/(height-1))+'%';
+    pic.append(tileEl);
+    row.append(el('td',element),el('td',quantity));
+    const where=row.insertCell();where.className='road-bom-bags';
+    if(bags.length)for(const [bag,n] of bags)where.append(el('span','第 '+bag+' 袋 × '+n));
+    else where.append(el('span','隨盒拆件器（無指定袋號）'));
+    return row;
+   }));
+   status.textContent=filtered.length+' 種元素 · '+filtered.reduce((a,r)=>a+r.quantity,0).toLocaleString('en-US')+' 件';
   }
-  body.insertBefore(input,status);body.append(wrap);input.oninput=renderRows;renderRows();input.focus();
+  body.insertBefore(input,status);body.append(wrap);input.oninput=renderRows;renderRows();
+  // Do not pop the keyboard open on mobile just for viewing the BOM.
  }catch{status.textContent='目前無法載入線上料表，請用上面的 CSV 連結。';}
 };
 
@@ -74,7 +86,7 @@ $('show-export').onclick=()=>{
  body.append(el('p','GLB 是現行展示用整車模型，保留個別零件與顏色，不含動畫，也不是 CAD 實體。'));
  const links=document.createElement('div');links.className='download-links';
  const glb=el('button','匯出整車 GLB');glb.className='button primary';
- links.append(glb,download('盒裝料表 CSV','bom.csv'),download('逐步件數 CSV','official-step-quantity-qc.csv'),download('零件來源與授權','ATTRIBUTION.md'));
+ links.append(glb,download('分袋料表 CSV','bom-by-bag.csv'),download('逐步件數 CSV','official-step-quantity-qc.csv'),download('零件來源與授權','ATTRIBUTION.md'));
  body.append(links,el('p','修正版 STP214 尚未發布，會在鏈條驗證完成後另存雲端。'));
  const status=el('p','');status.setAttribute('role','status');body.append(status);
  glb.onclick=async()=>{
@@ -88,3 +100,5 @@ $('show-export').onclick=()=>{
   finally{glb.disabled=false;}
  };
 };
+
+if(new URL(location.href).searchParams.get('panel')==='bom')$('show-bom').click();
