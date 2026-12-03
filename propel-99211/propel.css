@@ -1,0 +1,18 @@
+/* The existing road viewer and catalog own layout, typography and controls. */
+.road-page .road-packets {grid-template-columns:repeat(3,minmax(0,1fr))}
+.road-page .road-lid::after {display:none}
+.road-page .road-lid img {object-fit:contain;object-position:center;background:#e5ecf0}
+.road-page .road-bom-tile {background-image:url("bom-thumbs.webp")}
+.road-page .bom-wrap td:nth-child(2) {white-space:normal;overflow-wrap:anywhere}
+.road-page .bom-wrap td:nth-child(2) strong,.road-page .bom-wrap td:nth-child(2) small {display:block}
+.road-page .bom-wrap td:nth-child(2) small {font-weight:400;color:#455b53}
+.road-page .bom-wrap td:first-child {width:62px}
+.road-page #step-page {display:inline-block;margin:6px 0 12px}
+.road-page article {align-self:start}
+.road-page #assembly-save {justify-content:center}
+
+
+.road-page #step-parts {display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0 0 4px;padding:0}
+.road-page #step-parts[hidden] {display:none}
+.road-page #step-parts li {display:flex;align-items:center;gap:3px;padding:2px 5px 2px 1px;border:1px solid #d6dde2;border-radius:5px;font-variant-numeric:tabular-nums}
+.road-page #step-parts .road-bom-tile {width:34px;height:34px}

@@ -54,7 +54,7 @@ function choose(id,scroll=false){
   $('#set-count').textContent=models.length+' 款建築模型';
   $('#models').innerHTML=Object.entries(seriesNames).map(([id,name])=>{
     const members=models.filter(m=>seriesOf(m)===id);
-    if(id==='vehicles')return '<div class="series-row" id="vehicles"><span class="series-name">交通工具</span><div class="series-tabs" role="group" aria-label="交通工具"><a class="model-tab vehicle-tab" href="./road-bike-11380/"><span class="mono">01</span>公路自行車 11380</a></div></div>';
+    if(id==='vehicles')return '<div class="series-row" id="vehicles"><span class="series-name">交通工具</span><div class="series-tabs" role="group" aria-label="交通工具"><a class="model-tab vehicle-tab" href="./road-bike-11380/"><span class="mono">01</span>公路自行車 11380</a><a class="model-tab vehicle-tab" href="./propel-99211/"><span class="mono">02</span>Giant Propel Advanced SL 1 Ultegra 99211</a></div></div>';
     if(!members.length)return '';
     const tabs=members.map((m,i)=>'<button class="model-tab" data-model="'+m.id+'" aria-current="'+(m===model)+'"><span class="mono">'+pad(i+1)+'</span>'+(m.tabName||m.name)+'</button>').join('');
     return '<div class="series-row"><span class="series-name">'+name+'</span><div class="series-tabs" role="group" aria-label="'+name+'">'+tabs+'</div></div>';
