@@ -18,7 +18,7 @@ const icon=n=>'<i data-icon="'+n+'"></i>';
 function paintIcons(root=document){for(const el of root.querySelectorAll('i[data-icon]:empty'))el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[el.dataset.icon]||'')+'</svg>'}
 const button=(action,label,name='',type='')=>'<button class="button '+type+'" data-action="'+action+'">'+(name?icon(name):'')+label+'</button>';
 let models,catalog,tray,references,model,steps,all,bags,labels=[],focusedLabel=null,viewer=null,engine=null,fallback=false,mountId=0,state,mode='overview',busy=false,epoch=0;
-const seriesNames={collection:'晶圓建築',taichung:'台中規劃','fab-collector':'晶圓廠 6,000 件',collector:'巨大 6,000 件',culture:'文化地標',international:'國際地標'};
+const seriesNames={collection:'晶圓建築',taichung:'台中規劃','fab-collector':'晶圓廠 6,000 件',collector:'巨大 6,000 件',culture:'文化地標',international:'國際地標',vehicles:'交通工具'};
 const isCollector=m=>Boolean(m.standardId)||m.edition==='collector';
 const seriesOf=m=>m.series||'collection';
 const mem=new Map(),storeKey=id=>'fabform-build-v'+(model.revision||2)+'-'+id;
@@ -54,6 +54,7 @@ function choose(id,scroll=false){
   $('#set-count').textContent=models.length+' 款建築模型';
   $('#models').innerHTML=Object.entries(seriesNames).map(([id,name])=>{
     const members=models.filter(m=>seriesOf(m)===id);
+    if(id==='vehicles')return '<div class="series-row" id="vehicles"><span class="series-name">交通工具</span><div class="series-tabs" role="group" aria-label="交通工具"><a class="model-tab vehicle-tab" href="./road-bike-11380/"><span class="mono">01</span>公路自行車 11380</a></div></div>';
     if(!members.length)return '';
     const tabs=members.map((m,i)=>'<button class="model-tab" data-model="'+m.id+'" aria-current="'+(m===model)+'"><span class="mono">'+pad(i+1)+'</span>'+(m.tabName||m.name)+'</button>').join('');
     return '<div class="series-row"><span class="series-name">'+name+'</span><div class="series-tabs" role="group" aria-label="'+name+'">'+tabs+'</div></div>';
@@ -412,3 +413,4 @@ async function main(){
   if(selectedView&&model.views?.some(v=>v.id===selectedView))inspectView(selectedView);
 }
 main().catch(()=>{$('#detail').innerHTML='<p>模型資料載入失敗。請重新整理頁面。</p>'});
+

@@ -48,7 +48,7 @@ $('motion-scope').textContent=(steer?.limit>0?'轉向僅為數位示範 ±'+stee
 let step=363,bag=7, only=false,mode='still',turn=0,travel=0, steering=0,anim=0,prev=0;
 let visible=[], az=0,el=0,zoom=1,target=new T.Vector3(),baseW=1430,baseH=960;
 function draw(){
- const w=holder.clientWidth,h=holder.clientHeight,wide=Math.max(baseW,baseH*w/h)/zoom,tall=wide*h/w;
+ const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;const wide=Math.max(baseW,baseH*w/h)/zoom,tall=wide*h/w;
  gl.setSize(w,h,false);cam.left=-wide/2;cam.right=wide/2;cam.top=tall/2;cam.bottom=-tall/2;
  cam.position.set(target.x+2100*Math.sin(az)*Math.cos(el),target.y+2100*Math.sin(el),target.z+2100*Math.cos(az)*Math.cos(el));cam.lookAt(target);cam.updateProjectionMatrix();gl.render(scene,cam);
 }
@@ -141,7 +141,9 @@ holder.onpointermove=e=>{
  az+=(q[0]-p[0])*.008;el=T.MathUtils.clamp(el+(q[1]-p[1])*.008,-1.45,1.45);draw();
 };
 holder.ondblclick=()=>angle('angle',boxFor(visible));new ResizeObserver(draw).observe(holder);
-show(363);$('loading').remove();document.body.dataset.ready='1';document.body.dataset.meshes=String(Object.keys(geometries).length);document.body.dataset.wheelMotion=String(!!rear);
+window.roadSetStep=(s)=>{stop(true);only=false;$('isolate').checked=false;show(s);};
+window.roadExportModel=()=>({parts,d,buf,C});
+show(window.roadInitialStep??363);$('loading').remove();document.body.dataset.ready='1';document.body.dataset.meshes=String(Object.keys(geometries).length);document.body.dataset.wheelMotion=String(!!rear);
 window.kinematicSnapshot=(query={})=>{
  const vis=new Set(visible), mats={};
  for(const [id,k] of Object.entries(query)){
@@ -154,3 +156,4 @@ window.kinematicSnapshot=(query={})=>{
 };
 window.viewerMetrics=()=>({transport,rearCount:rear?.rows.size??0,visible:visible.length,drawcalls:gl.info.render.calls,faces:gl.info.render.triangles,zoom,az,steering,hasSteering:!!steer,hasRear:!!rear,sha:d.sourceSHA256});
 }catch(err){document.body.dataset.error='webgl';$('loading').textContent='目前只顯示靜態預覽；互動 3D 需要支援 WebGL2 及所用的模型格式。';console.warn('11380 viewer fallback:',err);}
+

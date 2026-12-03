@@ -4,3 +4,32 @@ nav{font-size:13px;margin-bottom:.7em;color:#53606d}nav a{color:#7a2432;text-und
 @media(max-width:510px){.bar{padding:7px 8px;gap:4px}.bar button{padding:.4em .55em;white-space:nowrap;font-size:14px}.bar button[aria-label="縮小"],.bar button[aria-label="放大"]{min-width:35px}}
 
 #fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}body:not([data-ready]) .motion-ui,body[data-ready] #fallback{display:none}#loading{padding:.42em .75em;left:7px;bottom:7px;background:#f5f8fbe8;border:1px solid #bac6d2;border-radius:8px}body[data-error] .stage{cursor:auto}noscript p{padding:.5em}
+
+
+/* Shared catalog shell; packaging stays distinct from the 3D loading state. */
+[hidden]{display:none!important}
+body.road-page{background:#f8f7f3;color:#172f2a}
+.road-page main{width:min(1400px,100%);padding:clamp(12px,3vw,36px)}
+.road-page main header{margin-bottom:18px}
+.road-page .road-intro{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(245px,1fr);border:1px solid #ccd7cc;border-radius:14px;overflow:hidden;background:#f7f9f2}
+.road-box-stage{display:grid;place-items:center;min-width:0;min-height:400px;background:radial-gradient(ellipse at 52% 44%,#f7faf4,#dce8e1);padding:70px 9% 28px;perspective:1100px}
+.road-carton{position:relative;width:min(100%,560px);aspect-ratio:1.62;transform:rotate(-2deg);transform-style:preserve-3d;container-type:inline-size}
+.road-lid,.road-tray{position:absolute;inset:0;border-radius:6px;box-shadow:0 13px 28px #13272344}
+.road-lid{display:block;width:100%;height:100%;padding:0;overflow:hidden;border:1px solid #657f77;transform-origin:top;transform:translateZ(5px);transition:transform .64s cubic-bezier(.22,.75,.26,1),opacity .48s .12s;color:white;background:#152425;text-align:left;isolation:isolate}
+.road-lid img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.road-lid::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#112424ee,transparent 46%);pointer-events:none}
+.road-cover-title,.road-cover-size{position:absolute;bottom:8%;z-index:1}
+.road-cover-title{left:6%;display:grid;gap:3px}.road-cover-title strong{font-size:clamp(16px,6cqw,35px);line-height:1.05}.road-cover-title small{font-size:clamp(9px,2.7cqw,15px);letter-spacing:.17em}.road-cover-size{right:6%;font-weight:700;color:#fcf0cd}
+.road-tray{display:grid;place-items:center;background:#bca17d;box-shadow:inset 0 0 0 7px #a18561,inset 0 0 22px 8px #685033,0 12px 28px #13272350;padding:10% 7%;visibility:hidden}
+.road-intro[data-open] .road-tray{visibility:visible}
+.road-intro[data-open] .road-lid{transform:translateZ(10px) rotateX(108deg);opacity:0;pointer-events:none}
+.road-packets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.4vw,18px);width:100%;height:100%;align-items:stretch}
+.road-packets span{display:grid;place-items:center;background:repeating-linear-gradient(125deg,#fafcf3b0 0 17px,#f7f9e875 17px 22px);border:2px solid #e7e7d1;border-top-width:5px;border-bottom-width:5px;box-shadow:0 4px 8px #4c392c53;border-radius:5px;color:#2c3d36;font-weight:800;font-size:clamp(12px,5cqw,27px);transform:rotate(var(--tilt))}
+.road-start{align-self:center;padding:clamp(18px,3vw,30px)}.road-start h2{font-size:clamp(23px,3vw,30px);margin:.3em 0}.road-start .button{width:100%;justify-content:center;margin-top:8px}
+.road-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.road-tools .button{margin:0;width:auto}
+.road-page #viewer-layout .stage{min-height:0}
+.road-page #road-dialog-body{padding:16px 24px 22px}.road-page .bom-wrap{max-height:46dvh;overflow:auto;margin:10px 0}
+.road-page .bom-wrap table{border-collapse:collapse;width:100%}.road-page .bom-wrap td,.road-page .bom-wrap th{text-align:left;border-bottom:1px solid #d7e0d7;padding:6px}.road-page .bom-wrap th{background:#f7f9f2;position:sticky;top:0}
+.road-page .bom-search{width:100%;padding:8px;font:inherit}.road-page .download-links{display:grid;justify-items:start;gap:10px;margin:14px 0}
+@media(max-width:680px){.road-page .road-intro{grid-template-columns:1fr}.road-box-stage{min-height:236px;padding:32px 8% 22px}.road-start{padding:16px}.road-page #road-dialog-body{padding:12px}.road-page .road-tools .button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.road-lid{transition:none}}
