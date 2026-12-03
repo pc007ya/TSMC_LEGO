@@ -48,7 +48,7 @@ $('motion-scope').textContent=(steer?.limit>0?'轉向僅為數位示範 ±'+stee
 let step=363,bag=7, only=false,mode='still',turn=0,travel=0, steering=0,anim=0,prev=0;
 let visible=[], az=0,el=0,zoom=1,target=new T.Vector3(),baseW=1430,baseH=960;
 let cameraMode='auto',playing=false,playTimer=0,exporting=false,cancelGif=false,downloadURL='';
-let newCount=0;
+let newCount=0,replayStart=null;
 const placedAt=new Map();
 for(const p of parts){if(!placedAt.has(p.step))placedAt.set(p.step,[]);placedAt.get(p.step).push(p);}
 const stepDelay=()=>1000/Number($('assembly-speed').value);
@@ -119,7 +119,7 @@ function startAssembly(){
  if(exporting)return;
  if(playing){pauseAssembly();return;}
  stop(true);
- if(step===363){show(1,false);if(cameraMode==='auto'){focusStep(1);draw();}}
+ if(replayStart!==null||step===363){const first=replayStart??1;replayStart=null;show(first);}
  $('assembly-status').textContent='';playing=true;
  $('assembly-play').textContent='Ⅱ 暫停播放';
  $('assembly-play').setAttribute('aria-pressed','true');
@@ -236,11 +236,11 @@ function show(s,reframe=true,drawNow=true){
  update(drawNow);
 }
 for(let b=0;b<d.bagStart.length;b++){
- const el=document.createElement('button');el.textContent='第 '+(b+1)+' 袋';el.dataset.bag=b;el.onclick=()=>{pauseAssembly();show((d.bagStart[b+1]??364)-1);};$('bags').append(el);
+ const el=document.createElement('button');el.textContent='第 '+(b+1)+' 袋';el.dataset.bag=b;el.onclick=()=>{pauseAssembly();show((d.bagStart[b+1]??364)-1);replayStart=d.bagStart[b];};$('bags').append(el);
 }
-$('step').oninput=e=>{pauseAssembly();show(+e.target.value);};
-$('prev').onclick=()=>{pauseAssembly();show(step-1);};$('next').onclick=()=>{pauseAssembly();show(step+1);};
-$('all').onclick=()=>{pauseAssembly();only=false;$('isolate').checked=false;show(363,false);angle('angle');};
+$('step').oninput=e=>{pauseAssembly();replayStart=null;show(+e.target.value);};
+$('prev').onclick=()=>{pauseAssembly();replayStart=null;show(step-1);};$('next').onclick=()=>{pauseAssembly();replayStart=null;show(step+1);};
+$('all').onclick=()=>{pauseAssembly();replayStart=null;only=false;$('isolate').checked=false;show(363,false);angle('angle');};
 $('assembly-play').onclick=startAssembly;
 $('assembly-camera').onchange=e=>{setCameraMode(e.target.value);if(cameraMode==='auto'){focusStep(step);draw();}};
 $('assembly-speed').onchange=()=>{if(playing)queueNext();};
@@ -266,7 +266,7 @@ holder.onpointermove=e=>{
 };
 holder.ondblclick=()=>angle('angle',boxFor(visible));new ResizeObserver(draw).observe(holder);
 window.roadPauseAssembly=pauseAssembly;
-window.roadSetStep=(s)=>{pauseAssembly();stop(true);only=false;$('isolate').checked=false;initAngleForStep(s);show(s,false);};
+window.roadSetStep=(s)=>{pauseAssembly();replayStart=null;stop(true);only=false;$('isolate').checked=false;initAngleForStep(s);show(s,false);};
 setCameraMode('auto');
 initAngleForStep(window.roadInitialStep??363);
 show(window.roadInitialStep??363,false);$('loading').remove();document.body.dataset.ready='1';document.body.dataset.meshes=String(Object.keys(geometries).length);document.body.dataset.wheelMotion=String(!!rear);

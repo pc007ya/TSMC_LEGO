@@ -27,7 +27,7 @@ function enter(s){
  document.body.dataset.experience=s===1?'build':'model';
  $('road-intro').hidden=true;$('viewer-layout').hidden=false;$('rebox').hidden=false;
  if(window.roadSetStep)window.roadSetStep(s);
- loadViewer??=import('./viewer.js?v=play-20261203').catch(err=>{
+ loadViewer??=import('./viewer.js?v=play-bag-20261203').catch(err=>{
   $('loading').textContent='無法載入互動 3D，仍可查看盒裝料表及下載 CSV。';console.warn(err);
  });
  $('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
