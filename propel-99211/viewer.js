@@ -101,7 +101,7 @@ export async function initViewer(catalog) {
   function focus(){
     const use=!full&&active.length?active:visible;
     const face=steps[current-1].dir[2];
-    angle=full ? Math.PI+.36 : face<-.55?Math.PI-.3:.32;elevation=full ? .16 : .24;
+    angle=full ? .24 : face<-.55?Math.PI-.3:.32;elevation=full ? .16 : .24;
     fit(poseBox(use),!full);
   }
   function setPose(t){
