@@ -30,8 +30,8 @@ function enter(s){
  loadViewer??=import('./viewer.js?v=play-bag-20261203').catch(err=>{
   $('loading').textContent='無法載入互動 3D，仍可查看盒裝料表及下載 CSV。';console.warn(err);
  });
- $('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
- $('stage').tabIndex=-1;$('stage').focus({preventScroll:true});
+ if(!document.documentElement.dataset.vehicleEmbed)$('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
+ $('stage').tabIndex=-1;if(!document.documentElement.dataset.vehicleEmbed)$('stage').focus({preventScroll:true});
  return loadViewer;
 }
 $('open-box').onclick=$('open-cover').onclick=openBox;

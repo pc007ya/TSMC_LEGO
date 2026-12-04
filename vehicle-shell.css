@@ -1,0 +1,53 @@
+/* The catalogue owns the surrounding workbench. Each vehicle retains its native renderer. */
+html[data-vehicle-mode] #viewport,
+html[data-vehicle-mode] #stage-stickers,
+html[data-vehicle-mode] .fallback-note {display:none}
+#vehicle-frame {display:block;width:100%;border:0;background:var(--stage)}
+html[data-vehicle-mode="overview"] #vehicle-frame {position:absolute;inset:0;height:100%}
+html[data-vehicle-mode="build"] #stage {grid-column:1/-1;height:auto;min-height:0;border:0}
+html[data-vehicle-mode="build"] #stage>:not(#vehicle-frame),
+html[data-vehicle-mode="build"] #detail {display:none}
+html[data-vehicle-mode] .stage-mode,html[data-vehicle-mode] .stage-bottom,html[data-vehicle-mode] .stage-expand {z-index:2}
+#vehicle-nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;margin:-4px 0 10px;font-size:.88rem}
+#vehicle-nav[hidden],#vehicle-nav [hidden] {display:none}
+#vehicle-nav a {color:var(--muted);text-underline-offset:3px}
+#vehicle-nav button {font-size:inherit}
+.vehicle-note {margin:.45rem 0 1rem;padding:.4rem .7rem;border-left:3px solid var(--red);font-size:.88rem;line-height:1.5;color:#644b3d}
+.vehicle-panel {width:100%;height:min(62dvh,590px);border:0}
+#dialog-body:has(.vehicle-panel) {padding:0}
+.vehicle-box .vehicle-cover {background:#e9ede7}
+.vehicle-box .vehicle-cover:before,.vehicle-box .vehicle-cover:after {content:none}
+.vehicle-box .vehicle-cover>img {display:block;position:static;width:100%;height:100%;object-fit:contain}
+.vehicle-cover .vehicle-box-title {position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding:2% 4%;background:#233c32;color:white;font-weight:750;letter-spacing:.05em}
+.vehicle-book {font-weight:700}
+.vehicle-book img {object-fit:contain}
+html[data-vehicle-embed],html[data-vehicle-embed] body {margin:0;background:#fffefa}
+html[data-vehicle-embed] .road-page main {max-width:none;width:100%;padding:0;margin:0}
+html[data-vehicle-embed] .road-page>.mast,html[data-vehicle-embed] main>header,html[data-vehicle-embed] #road-intro,html[data-vehicle-embed] .road-tools {display:none!important}
+html[data-vehicle-embed] body {font:inherit;color:var(--ink,#20332b)}
+html[data-vehicle-embed="overview"],html[data-vehicle-embed="overview"] body {overflow:hidden}
+html[data-vehicle-embed="overview"] .layout {display:block;gap:0}
+html[data-vehicle-embed="overview"] .layout aside,html[data-vehicle-embed="overview"] .layout article>:not(.stage) {display:none!important}
+html[data-vehicle-embed] .layout article,html[data-vehicle-embed] .layout aside section {border:0;border-radius:0;min-width:0}
+html[data-vehicle-embed="overview"] .layout .stage {height:100dvh;min-height:0;border:0}
+html[data-vehicle-embed="build"] .layout {display:grid;grid-template-columns:minmax(0,1.78fr) minmax(305px,1fr);gap:0}
+html[data-vehicle-embed="build"] .layout article {background:var(--stage);border-right:1px solid var(--line)}
+html[data-vehicle-embed="build"] .layout .stage {height:clamp(360px,43vw,610px);min-height:0;border:0}
+html[data-vehicle-embed="build"] .layout aside {background:#fffefa;padding:clamp(20px,2.7vw,40px);min-width:0}
+html[data-vehicle-embed="build"] .layout aside section {margin:0 0 1rem;padding:0;background:transparent}
+html[data-vehicle-embed="build"] .layout aside section:last-child {margin-bottom:0}
+html[data-vehicle-embed="build"] .layout aside h2 {font-size:clamp(1.3rem,2vw,1.8rem);color:var(--ink)}
+html:is([data-vehicle-embed="bom"],[data-vehicle-embed="files"]) main>:not(dialog) {display:none!important}
+html:is([data-vehicle-embed="bom"],[data-vehicle-embed="files"]) dialog[open] {inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;box-shadow:none;border-radius:0;background:#fffefa}
+html:is([data-vehicle-embed="bom"],[data-vehicle-embed="files"]) .dialog-head {display:none}
+html:is([data-vehicle-embed="bom"],[data-vehicle-embed="files"]) .road-page .bom-wrap {max-height:none}
+@media(max-width:740px){
+  html[data-vehicle-embed="build"] .layout {grid-template-columns:1fr}
+  html[data-vehicle-embed="build"] .layout article {border-right:0;border-bottom:1px solid var(--line)}
+  html[data-vehicle-embed="build"] .layout .stage {height:clamp(250px,76vw,420px)}
+  html[data-vehicle-embed="build"] .layout aside {padding:20px}
+  #vehicle-nav {margin:0 0 9px}
+}
+
+
+.model-tab.vehicle-tab {text-decoration:none}

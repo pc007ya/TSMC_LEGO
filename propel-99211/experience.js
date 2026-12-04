@@ -56,8 +56,8 @@ async function enter(s) {
   desiredStep=s; clearTimeout(timer);
   document.body.dataset.experience=s===1?'build':'model';
   $('road-intro').hidden=true; $('viewer-layout').hidden=false; $('rebox').hidden=false;
-  $('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
-  $('stage').tabIndex=-1; $('stage').focus({preventScroll:true});
+  if(!document.documentElement.dataset.vehicleEmbed)$('viewer-layout').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
+  $('stage').tabIndex=-1; if(!document.documentElement.dataset.vehicleEmbed)$('stage').focus({preventScroll:true});
   try {
     viewerRequest ??= Promise.all([import('./viewer.js'),getCatalog()])
       .then(([module,catalog])=>module.initViewer(catalog))

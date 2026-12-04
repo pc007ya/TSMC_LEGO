@@ -1,3 +1,4 @@
+import {vehicles,vehicleTabs,createVehicleCatalog} from './vehicle-catalog.js?v=catalog-1';
 import { positionOf } from './placement.js';
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const icons={
@@ -40,7 +41,44 @@ function readState(){
   return null;
 }
 function save(){mem.set(model.id,{...state});try{localStorage.setItem(storeKey(model.id),JSON.stringify(state))}catch{}}
-function choose(id,scroll=false){
+let lastArchitecture,engineLoad;
+const vehicleUI=createVehicleCatalog({button,icon,paintIcons,dialog,expand,animatePackage,returnToCategory});
+function returnToCategory(){
+  const selected=vehicleUI.current?.id;
+  const id=lastArchitecture||models[0].id;
+  const u=new URL('./',location.href);u.searchParams.set('set',id);u.hash='vehicles';
+  history.pushState(null,'',u);choose(id,false,false);
+  requestAnimationFrame(()=>{const tab=$('#vehicles [data-model="'+selected+'"]')||$('#vehicles a');tab.focus({preventScroll:true});tab.scrollIntoView({block:'center',inline:'nearest'});});
+}
+function navigation(selectedId,scroll,record,push){
+  $('#set-count').textContent=models.length+' 款建築模型';
+  $('#models').innerHTML=Object.entries(seriesNames).map(([id,name])=>{
+    const members=models.filter(m=>seriesOf(m)===id);
+    if(id==='vehicles')return '<div class="series-row" id="vehicles"><span class="series-name">交通工具</span><div class="series-tabs" role="group" aria-label="交通工具">'+vehicleTabs(selectedId)+'</div></div>';
+    if(!members.length)return '';
+    const tabs=members.map((m,i)=>'<button class="model-tab" data-model="'+m.id+'" aria-current="'+(m.id===selectedId)+'"><span class="mono">'+pad(i+1)+'</span>'+(m.tabName||m.name)+'</button>').join('');
+    return '<div class="series-row"><span class="series-name">'+name+'</span><div class="series-tabs" role="group" aria-label="'+name+'">'+tabs+'</div></div>';
+  }).join('');
+  if(record){
+    const u=new URL(location.href);u.searchParams.set('set',selectedId);
+    if(scroll){u.searchParams.delete('view');u.searchParams.delete('panel');u.hash='';}
+    if(u.href!==location.href)history[push?'pushState':'replaceState'](null,'',u);
+  }
+  if(scroll)$('#models [aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+}
+function choose(id,scroll=false,record=true){
+  const car=vehicles.get(id),wasVehicle=Boolean(vehicleUI.current);
+  if(car){
+    if(model)lastArchitecture=model.id;
+    epoch++;mountId++;busy=false;model=null;viewer=null;
+    navigation(car.id,scroll,record,scroll);
+    vehicleUI.select(car);
+    const panel=new URL(location.href).searchParams.get('panel');
+    if(panel==='bom'||panel==='files')vehicleUI.action(panel);
+    return;
+  }
+  vehicleUI.leave();
+
   const next=models.find(m=>m.id===id)||models[0];
   epoch++;busy=false;model=next;
   steps=[];all=[];bags=model.bags.map((bag,idx)=>{
@@ -51,21 +89,13 @@ function choose(id,scroll=false){
   labels=all.filter(p=>p.decal);focusedLabel=null;
   state=readState();mode='overview';
   const cover=new Image();cover.src=preview(model);
-  $('#set-count').textContent=models.length+' 款建築模型';
-  $('#models').innerHTML=Object.entries(seriesNames).map(([id,name])=>{
-    const members=models.filter(m=>seriesOf(m)===id);
-    if(id==='vehicles')return '<div class="series-row" id="vehicles"><span class="series-name">交通工具</span><div class="series-tabs" role="group" aria-label="交通工具"><a class="model-tab vehicle-tab" href="./road-bike-11380/"><span class="mono">01</span>公路自行車 11380</a><a class="model-tab vehicle-tab" href="./propel-99211/"><span class="mono">02</span>Giant Propel Advanced SL 1 Ultegra 99211</a><a class="model-tab vehicle-tab" href="./ducati-42238/"><span class="mono">03</span>Ducati Desmo450 MX 42238</a></div></div>';
-    if(!members.length)return '';
-    const tabs=members.map((m,i)=>'<button class="model-tab" data-model="'+m.id+'" aria-current="'+(m===model)+'"><span class="mono">'+pad(i+1)+'</span>'+(m.tabName||m.name)+'</button>').join('');
-    return '<div class="series-row"><span class="series-name">'+name+'</span><div class="series-tabs" role="group" aria-label="'+name+'">'+tabs+'</div></div>';
-  }).join('');
-  const u=new URL(location.href);u.searchParams.set('set',model.id);if(scroll)u.searchParams.delete('view');history.replaceState(null,'',u);
-  if(scroll)$('#models [aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  navigation(model.id,scroll,record,wasVehicle);
   if(engine)void activateViewer().catch(error=>console.error('模型切換失敗',error));
-  else render();
+  else {render();engineLoad??=loadArchitecture();}
+
 }
 async function activateViewer(){
-  if(!engine)return;
+  if(!engine||!model)return;
   const request=++mountId,current=model, host=$('#viewport');
   const canvas=engine.canvas;
   viewer=null;fallback=false;
@@ -262,11 +292,12 @@ function render(){
   paintIcons();scene()
 }
 function start(){viewer?.home();if(!state||state.stage==='done')state={stage:'box',step:0,piece:0};mode=state.stage;save();render()}
-function openPackage(next){
+function animatePackage(done){
   if(busy)return;busy=true;const currentEpoch=epoch;
   $('#object-layer').classList.add('unbox');
-  setTimeout(()=>{if(epoch!==currentEpoch)return;busy=false;state.stage=next;mode=next;save();render()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:360)
+  setTimeout(()=>{if(epoch!==currentEpoch)return;busy=false;done()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:360)
 }
+function openPackage(next){animatePackage(()=>{state.stage=next;mode=next;save();render()})}
 function advance(whole){
   if(mode!=='build'||busy)return;
   const step=steps[state.step],p=step.pieces[state.piece],currentEpoch=epoch;
@@ -294,7 +325,7 @@ function undo(){
   save();render()
 }
 function dialog(title,body){
-  $('#dialog-code').textContent=model.code+' ／ '+model.name;
+  const current=vehicleUI.current||model;$('#dialog-code').textContent=current.code+' ／ '+current.name;
   $('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;paintIcons($('#dialog'));if(!$('#dialog').open)$('#dialog').showModal()
 }
 function fileLink(file,title,kind,open=false){
@@ -361,6 +392,11 @@ function expand(){
 }
 document.addEventListener('click',e=>{
   const tab=e.target.closest('[data-model],[data-edition]');if(tab){if(tab.matches('a')&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;e.preventDefault();if($('#dialog').open)$('#dialog').close();choose(tab.dataset.model||tab.dataset.edition,true);return}
+  if(vehicleUI.current){
+    const bag=e.target.closest('[data-vehicle-bag]');if(bag){vehicleUI.selectBag(Number(bag.dataset.vehicleBag));return;}
+    const action=e.target.closest('[data-action]')?.dataset.action;if(action)vehicleUI.action(action);
+    return;
+  }
   const b=e.target.closest('[data-bag]');if(b){bagInfo(Number(b.dataset.bag));return}
   const view=e.target.closest('[data-view]');if(view){inspectView(view.dataset.view);return}
   const pick=e.target.closest('[data-label-focus]');
@@ -378,6 +414,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dialog').open&&$('#stage').classList.contains('expanded'))expand()});
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+window.addEventListener('popstate',()=>{if(!models)return;if($('#dialog').open)$('#dialog').close();choose(new URL(location.href).searchParams.get('set'),false,false);if(location.hash==='#vehicles')requestAnimationFrame(()=>$('#vehicles').scrollIntoView({block:'center'}));});
 async function main(){
   const get=async (f,query='')=>{const r=await fetch('./data/'+f+'.json'+query);if(!r.ok)throw Error(f);return r.json()};
   const [baseCatalog,baseModels,baseTray,baseRefs,r2,green,hall,djiSet,djiRev,djiV3]=await Promise.all([get('catalog'),get('models'),get('tray'),get('references'),get('giant6000-r2').catch(()=>null),get('green-museumbrary','?v=2').catch(()=>null),get('taichung-city-hall').catch(()=>null),get('dji-sky-city','?v=1').catch(()=>null),get('dji-sky-city-v2','?v=1').catch(()=>null),get('dji-sky-city-v3','?v=2').catch(()=>null)]);
@@ -401,16 +438,18 @@ async function main(){
     models.push(set.model);references[set.model.id]=set.reference;
   }
   choose(new URL(location.href).searchParams.get('set'));paintIcons();
+}
+async function loadArchitecture(){
   try{
     const {createViewer}=await import('./viewer.js?v=dji-catalog-3');
     engine=await createViewer($('#viewport'),catalog,()=>advance(false));await activateViewer();
   }catch(error){
-    console.warn('3D 預覽載入失敗',error);fallback=true;render();
+    console.warn('3D 預覽載入失敗',error);fallback=true;if(!model)return;render();
     document.documentElement.dataset.renderer='plan';
     const notice=document.createElement('span');notice.className='fallback-note';notice.textContent='此裝置使用模型預覽與俯視組裝圖。';$('#stage').append(notice)
   }
   const selectedView=new URL(location.href).searchParams.get('view');
-  if(selectedView&&model.views?.some(v=>v.id===selectedView))inspectView(selectedView);
+  if(selectedView&&model?.views?.some(v=>v.id===selectedView))inspectView(selectedView);
 }
 main().catch(()=>{$('#detail').innerHTML='<p>模型資料載入失敗。請重新整理頁面。</p>'});
 
