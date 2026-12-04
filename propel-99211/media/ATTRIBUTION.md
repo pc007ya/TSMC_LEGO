@@ -5,3 +5,5 @@
 Propel 的自製接頭、座弓、車架修形、逐件位置、說明圖、GIF、GLB 與盒面取自本專案獨立 CAD。車身和封面的品牌字樣以一般字體重新排字；商標名稱屬各該權利人。示意文字採 Liberation Sans 與 Noto Sans CJK，字型來源可查閱 [Liberation Fonts](https://github.com/liberationfonts/liberation-fonts) 與 [Noto CJK](https://github.com/notofonts/noto-cjk)。
 
 車型與尺寸參考臺灣 2027 特仕車。11380 彎把與輪組的零件資訊及裝配關係參考 LEGO 官方說明。[Giant 臺灣車款規格](https://www.giant-bicycles.com/tw/propel-advanced-sl-1-ultegra--gts--2027) · [LEGO 11380 官方說明書入口](https://www.lego.com/en-us/service/building-instructions/11380)
+
+駐車架沿用 11380 第一袋的 124 個元件，按 99211 車寬加寬橫樑與承托座。原件幾何的逐件出處見 [11380 LDraw 署名](../../road-bike-11380/ldraw-attribution.json)。新增標準件 CAD 來源為 [LDraw Parts Library](https://library.ldraw.org/)，原作者為 Gerald Lasser（3395）、Rolf Osterthun（11203）、Philippe Hurbain（35459）、James Jessiman（3021），依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 著色、定位及轉換為三角網格。此頁沒有使用 LEGO 或 Giant 商品照。

@@ -16,3 +16,5 @@
 .road-page #step-parts[hidden] {display:none}
 .road-page #step-parts li {display:flex;align-items:center;gap:3px;padding:2px 5px 2px 1px;border:1px solid #d6dde2;border-radius:5px;font-variant-numeric:tabular-nums}
 .road-page #step-parts .road-bom-tile {width:34px;height:34px}
+
+.propel-notice{border-left:3px solid #b34930;padding:.5rem .8rem;background:#fff2e8;color:#5e2d20;font-weight:600}

@@ -2,8 +2,8 @@ const vehicleData = [
   {id:'road-bike-11380',code:'11380',name:'公路自行車',en:'Road Bike',tab:'公路自行車 11380',cover:'preview.webp',caption:true,total:363,
     description:'依原廠說明書逐件重建，模型 1,014 件，另附拆件器 1 件。',starts:[1,58,86,126,174,235,284,319],quantities:[124,94,77,126,167,137,182,107],
     manual:'https://www.lego.com/en-us/service/building-instructions/11380',manualLabel:'原廠說明書下載頁'},
-  {id:'propel-99211',code:'99211',name:'Giant Propel Advanced SL 1 Ultegra',en:'2027 Giant Propel · Taiwan GTS',tab:'Giant Propel Advanced SL 1 Ultegra 99211',cover:'media/GIANT-Propel-99211-cover.webp',total:303,
-    description:'臺灣特仕車（GTS）M 號積木模型，自訂套組編號 99211。',note:'507 件數位展示版，未實體試組。',starts:[1,70,136,153,187,200,204,240,283],quantities:[91,88,32,68,18,4,86,44,76],
+  {id:'propel-99211',code:'99211',name:'Giant Propel Advanced SL 1 Ultegra',en:'2027 Giant Propel · Taiwan GTS',tab:'Giant Propel Advanced SL 1 Ultegra 99211',cover:'media/GIANT-Propel-99211-cover.webp',total:380,
+    description:'臺灣特仕車（GTS）M 號，含非驅動側車架補面和可拆式加寬駐車架。',note:'652 件數位展示候選。飛輪在模擬偏心 0.040 mm 時碰鏈。未實體試組，非量產版。',starts:[1,74,140,157,191,204,208,244,287,308,317],quantities:[91,88,32,68,18,4,86,44,76,9,136],
     manual:'media/GIANT-Propel-99211-A4.pdf',manualLabel:'閱讀 A4 裝配說明'},
   {id:'ducati-42238',code:'42238',name:'Ducati Desmo450 MX',en:'Factory Motorcycle',tab:'Ducati Desmo450 MX 42238',cover:'cover.webp',total:175,
     description:'依原廠說明書重建，456 件積木，另列 1 張貼紙。',note:'數位展示版，鏈條與齒盤干涉待修；傳動未驗收，未實體試組',starts:[1,46,93,131],quantities:[116,140,79,121],
@@ -17,6 +17,7 @@ export function vehicleTabs(selected) {
 export function createVehicleCatalog({button,icon,paintIcons,dialog,expand,animatePackage,returnToCategory}) {
   const $=s=>document.querySelector(s);
   const bench=$('.workbench'),stage=$('#stage'),detail=$('#detail'),layer=$('#object-layer');
+  const catalogTitle=document.title;
   const nav=document.createElement('nav');
   nav.id='vehicle-nav';nav.setAttribute('aria-label','交通工具導覽');nav.hidden=true;
   nav.innerHTML='<a href="./#vehicles">返回交通工具分類</a><span><button class="text-button" data-action="bom">查看零件表</button>　<button class="text-button" data-action="overview">回到完成模型</button></span><small class="vehicle-build-note"></small>';
@@ -29,7 +30,7 @@ export function createVehicleCatalog({button,icon,paintIcons,dialog,expand,anima
   const pad=n=>String(n).padStart(2,'0');
   const src=path=>'./'+v.id+'/'+path;
   const first=i=>v.starts[i],last=i=>(v.starts[i+1]??v.total+1)-1;
-  const key=()=> 'fabform-vehicle-progress-v1-'+v.id;
+  const key=()=> 'fabform-vehicle-progress-v1-'+v.id+(v.id==='propel-99211'?'-652':'');
   function save(stageName,step) {
     if(!v||!Number.isInteger(step)||step<1||step>v.total)return;
     progress={stage:stageName,step};
@@ -41,6 +42,7 @@ export function createVehicleCatalog({button,icon,paintIcons,dialog,expand,anima
   }
   function leave() {
     if(!v)return;
+    if(v.id==='propel-99211')document.title=catalogTitle;
     stopFrame();loadingPanel?.remove();loadingPanel=null;
     if(stage.classList.contains('expanded'))expand();
     delete document.documentElement.dataset.vehicleMode;
@@ -49,6 +51,7 @@ export function createVehicleCatalog({button,icon,paintIcons,dialog,expand,anima
   }
   function select(item) {
     leave();v=item;bag=0;side=0;
+    if(v.id==='propel-99211')document.title='99211 Giant Propel Advanced SL 1 Ultegra｜652 件數位展示候選';
     try{const p=JSON.parse(localStorage.getItem(key()));if(p&&['box','bag','build'].includes(p.stage)&&Number.isInteger(p.step)&&p.step>=1&&p.step<=v.total)progress=p}catch{}
     nav.hidden=false;
     const rot=$('[data-action="rotate"]');rot.title=rot.ariaLabel='切換模型視角';
@@ -103,7 +106,7 @@ export function createVehicleCatalog({button,icon,paintIcons,dialog,expand,anima
     document.documentElement.dataset.vehicleMode=next;
     document.documentElement.dataset.renderer='vehicle';
     nav.querySelector('span').hidden=next!=='build';
-    const notice=nav.querySelector('small');notice.textContent=v.note||'';notice.hidden=!v.note||next==='overview';
+    const notice=nav.querySelector('small');notice.textContent=v.note||'';notice.hidden=!v.note||(next==='overview'&&v.id!=='propel-99211');notice.classList.toggle('vehicle-note',v.id==='propel-99211');
     const packing=next==='box'||next==='bag';
     layer.classList.remove('unbox');layer.hidden=!packing;layer.classList.toggle('object-layer--box',next==='box');layer.replaceChildren();
     $('.camera-controls').hidden=next!=='overview';$('#stage-stickers').hidden=true;

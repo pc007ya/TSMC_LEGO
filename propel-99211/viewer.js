@@ -101,7 +101,7 @@ export async function initViewer(catalog) {
   function focus(){
     const use=!full&&active.length?active:visible;
     const face=steps[current-1].dir[2];
-    angle=full ? .27 : face<-.55?Math.PI-.3:.32;elevation=full ? .16 : .24;
+    angle=full ? Math.PI+.36 : face<-.55?Math.PI-.3:.32;elevation=full ? .16 : .24;
     fit(poseBox(use),!full);
   }
   function setPose(t){
@@ -155,7 +155,7 @@ export async function initViewer(catalog) {
     }
     if(full||['stage','elastic','flex-rim','thread-chain','close-chain'].includes(row.method))return;
     for(const [order,segment] of row.segments.entries()){
-      for(const i of segment.i)paths.set(i,{...segment,order,phases:row.segments.length,distance:row.method==='wheel-dock' ? .035 : .011});
+      for(const i of segment.i)paths.set(i,{...segment,order,phases:row.segments.length,distance:segment.distance??(row.method==='wheel-dock' ? .035 : .011)});
     }
     if(paths.size)return;
     const indices=row.method==='sector-prep'||row.method==='spoke-prep'||row.method==='axial-prep'?row.move.slice(1):row.move;

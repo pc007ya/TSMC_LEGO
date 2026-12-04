@@ -1,4 +1,4 @@
-import {vehicles,vehicleTabs,createVehicleCatalog} from './vehicle-catalog.js?v=catalog-1';
+import {vehicles,vehicleTabs,createVehicleCatalog} from './vehicle-catalog.js?v=propel-652-1';
 import { positionOf } from './placement.js';
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const icons={
