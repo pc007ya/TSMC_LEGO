@@ -80,11 +80,11 @@ $('gif').onclick=async()=>{
   const W=640,H=400,caption=34;
   let capture;
   try {
+    capture=viewer.beginCapture(W,H-caption);
     const {GifEncoder}=await import('../road-bike-11380/gif-encoder.js?v=play-20261203');
     const gif=new GifEncoder(W,H),canvas=document.createElement('canvas');
     canvas.width=W;canvas.height=H;
     const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
-    capture=viewer.beginCapture(W,H-caption);
     for(let n=first;n<=last;n++) {
       if(cancelled)break;
       const source=capture.render(n,mode);
