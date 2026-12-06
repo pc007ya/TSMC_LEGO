@@ -1,6 +1,6 @@
 const $=selector=>document.querySelector(selector);
 const base='../propel-99211/';
-const key='fabform-vehicle-progress-v1-propel-99211-681';
+const key='fabform-gallery-v1:vehicle:propel-99211-681';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let mode='display', viewer, catalog, progress, serial=0, cleanup=()=>{};
 const data=fetch(base+'catalog.json').then(r=>{if(!r.ok)throw Error('料表讀取失敗');return r.json();});
@@ -24,13 +24,23 @@ function save(stage,step){
   progress={stage,step};
   try{localStorage.setItem(key,JSON.stringify(progress));}catch{}
 }
-async function loadDisplay(){
-  try{
-    const [inspection,inventory]=await Promise.all([import('./inspection.js'),data]);
-    viewer=await inspection.mount($('#stage'),inventory);
-  }catch{
-    $('#stage').replaceChildren(el('p','模型載入失敗。請重新整理，或使用原版圖鑑與設計檔案。','loading'));
-  }
+function loadDisplay(){
+  const stage=$('#stage');
+  const frame=embed('overview',(frame,doc)=>{
+    const dispatch=(type,value)=>doc.dispatchEvent(new CustomEvent(type,{detail:value}));
+    viewer={focus:v=>dispatch('gallery-focus',v),light:v=>dispatch('gallery-light',v)};
+    const ready=new MutationObserver(()=>{
+      if(!doc.body.dataset.ready)return;
+      ready.disconnect();stage.dataset.renderer=doc.body.dataset.renderer;
+      frame.contentWindow.requestAnimationFrame(()=>{
+        viewer.focus(document.querySelector('[data-view][aria-pressed="true"]').dataset.view);
+        viewer.light($('#light').value);
+      });
+    });
+    ready.observe(doc.body,{attributes:true,attributeFilter:['data-ready']});
+    doc.getElementById('view-complete').click();
+  });
+  frame.title='可旋轉的 Propel 模型';stage.replaceChildren(frame);
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
   for(const other of document.querySelectorAll('[data-view]'))other.setAttribute('aria-pressed',String(other===b));
@@ -79,6 +89,7 @@ async function showBags(){
     }
     packet.append(el('strong','袋 '+String(bag).padStart(2,'0')),tiles,el('small',catalog.byBag[i]+' 件 · 第 '+first+' 步起'));
     packet.onclick=()=>{
+      if(packet.disabled||serial!==token||mode!=='build')return;
       for(const b of grid.children)b.disabled=true;
       packet.classList.add('opening');
       if(!reduced.matches)navigator.vibrate?.(18);
@@ -91,7 +102,7 @@ function embed(kind,onLoad){
   const frame=el('iframe',null,'embed');
   frame.title=kind==='build'?'Propel 逐步組裝':'Propel 零件 BOM';
   frame.onload=()=>{if(frame.isConnected)onLoad(frame,frame.contentDocument);};
-  frame.src=base+'?catalog-embed='+kind;
+  frame.src='embed/propel-99211.html?catalog-embed='+kind;
   return frame;
 }
 function assemble(step){
